@@ -1,0 +1,7 @@
+seed.json
+owner.hash
+dist/
+.env*
+*.xlsx
+*.db
+*.sqlite*
