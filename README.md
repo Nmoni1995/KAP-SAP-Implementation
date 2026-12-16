@@ -1,5 +1,11 @@
 # Kandetiya Agro | SAP Implementation
 
+**[Open the live project dashboard](https://kap-implementation-26.carvedraven64.chatgpt.site/workspace)** · [Submit a team update](https://kap-implementation-26.carvedraven64.chatgpt.site/updates)
+
+[Session tracker](https://kap-implementation-26.carvedraven64.chatgpt.site/sessions) · [Gantt chart](https://kap-implementation-26.carvedraven64.chatgpt.site/presentation#gantt) · [Management presentation](https://kap-implementation-26.carvedraven64.chatgpt.site/presentation)
+
+Sign in with the project owner’s ChatGPT account to access the dashboard and reports. Team members can use the update form to submit activities and session summaries for review.
+
 The SAP S/4HANA Public Cloud tracker groups activities by phase, records project sessions and tracks migration, requirements, development, reports and formats. The management view includes phase and task Gantt charts, overdue activities and workload by responsibility.
 
 ## Build
