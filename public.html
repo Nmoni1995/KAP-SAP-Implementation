@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kandetiya Agro · Submit an update</title>
+<style>
+*{box-sizing:border-box}body{background:#eff5f1;color:#184036;font:15px system-ui;margin:0}main{max-width:680px;margin:4vh auto;padding:18px}header{background:linear-gradient(115deg,#103e34,#23604c);color:white;padding:30px;border-radius:20px 20px 0 0}small{font-weight:700;color:#c3e4aa;letter-spacing:2px}h1{margin:12px 0 4px;font-size:27px}form{padding:24px;background:white;display:grid;grid-template-columns:1fr 1fr;gap:18px;border-radius:0 0 20px 20px}label{font-size:13px;font-weight:600;min-width:0}input,textarea,select,button{font:15px system-ui;color:inherit;width:100%;padding:11px;border:1px solid #cedcd4;border-radius:8px;margin-top:6px;background:white}button{background:#117455;color:white;cursor:pointer;font-weight:600}textarea{min-height:96px}.wide,p,button{grid-column:1/-1}p{margin:0;font-size:13px;color:#536e64}a{display:block;text-align:center;margin:22px;color:#23604c}#msg{font-weight:bold} [hidden]{display:none}@media(max-width:520px){form{display:block}label{display:block;margin-bottom:14px}}
+</style>
+<main><header><small>KANDETIYA AGRO</small><h1>Project updates</h1>SAP S/4HANA Public Cloud</header>
+<form id=f>
+<label>Update type<select name=kind id=kind><option>Activity</option><option>Session</option></select></label>
+<label>Your name<input name=author required maxlength=100></label>
+<label class=wide id=titleLabel><span>Activity name or WBS number</span><input name=title required maxlength=180></label>
+<label>Start date<input type=date name=start required></label><label>End date (optional)<input type=date name=end></label>
+<label class=wide hidden>Participants<input name=people maxlength=800 placeholder="Names separated by commas"></label>
+<label class=wide hidden>Purpose<textarea name=purpose maxlength=1000></textarea></label>
+<label class=wide>Activity status<select name=progress><option>In Progress</option><option>Completed</option><option>Pending</option><option>Blocked</option></select></label>
+<label class=wide><span id=caption>Progress, blockers and next steps</span><textarea name=summary required maxlength=3000></textarea></label>
+<p>Updates go to the project owner for review. Please omit passwords and confidential financial details.</p>
+<button>Submit update</button><p id=msg role=status></p></form>
+<a href="/workspace">Project owner sign-in</a></main>
+<script>
+const form=document.querySelector('form'),el=form.elements,info=document.querySelector('#msg')
+function swap(){let s=el.kind.value=='Session';for(let k of ['people','purpose']){el[k].required=s;el[k].parentNode.hidden=!s}el.progress.parentNode.hidden=s;document.querySelector('#titleLabel span').textContent=s?'Session title':'Activity name or WBS number';document.querySelector('#caption').textContent=s?'Session summary and next steps':'Progress, blockers and next steps'}
+el.kind.onchange=swap;swap()
+form.onsubmit=async e=>{e.preventDefault();let b=form.querySelector('button'),x=Object.fromEntries(new FormData(form));if(x.end&&x.end<x.start){info.textContent='Check the date range.';return}
+b.disabled=true;info.textContent='Submitting…'
+try{let r=await fetch('/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)});if(!r.ok)throw Error();let y=await r.json();form.reset();swap();info.textContent='Submitted for review. Reference '+y.id}catch{info.textContent='Could not confirm submission. Check your details or try later.'}finally{b.disabled=false}}
+</script>
