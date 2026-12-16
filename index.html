@@ -1,0 +1,205 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Kandetiya Agro | SAP Implementation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#182f2a;font:14px Arial,sans-serif}header,article,section,dialog{background:white;border:1px solid #dfe6e2;border-radius:14px}header{border-radius:0}nav,main{width:93%;max-width:1320px;margin:auto}nav,.row,aside{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:72px;gap:24px}strong{font-size:19px;letter-spacing:-.6px;margin-right:24px}strong svg{vertical-align:middle;margin-right:9px}button,input,select,textarea{border:1px solid #d8e0dd;border-radius:8px;padding:10px 14px;font:inherit;background:white;color:inherit;max-width:100%}button,tbody tr{cursor:pointer}button:hover,tbody tr:hover{background:#eff7f3}nav button{height:100%;border:0;border-radius:0;color:#67746f;font-weight:600;padding:0 4px}.active{border-bottom:3px solid #147454;color:#147454}.avatar{margin-left:auto;background:#e1f2e9;color:#146043;border-radius:50%;padding:11px;font-weight:bold}
+aside{position:relative;overflow:hidden;background:#123f36;color:white;border-radius:16px;margin:26px 0 18px;padding:33px}aside svg{position:absolute;right:0;bottom:0;height:100%;max-width:60%}aside div{z-index:1}small{font-size:11px;letter-spacing:1.6px;color:#b5dfb9;font-weight:bold}h1{font-size:32px;letter-spacing:-1px;margin:10px 0 7px}aside span{color:#daebe4;font-size:15px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}article{padding:19px;color:#576961;cursor:pointer}article b{display:block;font-size:29px;color:#17362d;margin-top:10px}article i{float:right;border-radius:12px;padding:11px;display:flex;margin-top:7px}section{overflow:hidden;margin-bottom:40px}.row{padding:19px 22px 0}h2{font-size:20px;letter-spacing:-.5px;margin:0 auto 0 0}.green,.green:hover{background:#127555;color:white;border-color:transparent}.scroll{overflow:auto;margin-top:18px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:15px 18px;border-top:1px solid #e9eeeb;white-space:nowrap}th{background:#f8faf9;color:#64746e;font-size:12px}td:nth-child(2){white-space:normal;min-width:240px;font-weight:500;line-height:1.5}td:first-child{color:#65766f}.phase td{background:#edf4ef;color:#254d40;font-weight:bold;padding:13px 18px}.phase span{float:right;font-weight:400}em{font-style:normal;border-radius:20px;padding:6px 10px;font-size:12px;background:#eff2f5;color:#596775}.done{background:#def5e7;color:#13764b}.doing{background:#e5efff;color:#245fb2}.late{background:#ffebe7;color:#bd422a}dialog{width:560px;color:inherit;padding:24px}dialog::backdrop{background:#102d2866}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:13px;min-width:0}label>*{display:block;width:100%;margin-top:6px}.wide{grid-column:1/-1}textarea{resize:vertical}#q{width:280px;margin-right:auto}progress{accent-color:#188059;width:85px;height:9px;margin-left:10px}
+@media(max-width:760px){nav{height:auto;gap:12px;padding-top:12px}strong{width:100%}nav button{height:40px;font-size:12px}.avatar{display:none}aside{padding:24px 16px}aside svg{opacity:.3}h1{font-size:26px}#stats{grid-template-columns:1fr 1fr;gap:8px}article{padding:12px}article i{padding:6px}h2{width:100%}.row{padding:14px 12px 0;gap:6px}select{min-width:0;flex:1}#q{width:100%}}
+</style>
+<header><nav><strong><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#127555"/><path fill="#c0eb83" d="M17 28Q17 8 29 7Q30 20 19 22L19 28M16 22Q5 21 6 11Q16 11 16 22"/></svg>Kandetiya Agro</strong><span style="color:#63726c">SAP Implementation</span><a class="green sessionLink" href="/presentation">Dashboards</a><a href="/presentation#gantt" class="sessionLink">Gantt</a><a href="/sessions" class="sessionLink">Sessions</a><a href="https://github.com/Nmoni1995/KAP-SAP-Implementation" target="_blank" rel="noopener" style="color:#127555">GitHub ↗</a><a href="/updates" target="_blank" style="margin-left:auto;color:#127555">Public update form ↗</a></nav></header>
+<div class=layout><div id=menu></div><main><aside><div><small>KANDETIYA AGRO &nbsp; / &nbsp; KAP</small><h1>SAP S/4HANA Public Cloud</h1><span>Implementation project</span></div>
+<svg viewBox="0 0 660 160" preserveAspectRatio="none"><defs><linearGradient id="fade"><stop stop-color="#123f36"/><stop offset="1" stop-color="#123f36" stop-opacity="0"/></linearGradient><pattern id="lines" width="15" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 1H15" stroke="#c5df83" stroke-width="3"/></pattern><g id="p"><path d="M0 0Q4 -40 -6 -78" stroke="#123f36" stroke-width="5" fill="none"/><path fill="#123f36" d="M-6 -76Q-34 -88 -44 -57Q-25 -73 -6 -76Q-26 -60 -19 -45Q-12 -67 -6 -76Q10 -61 12 -47Q21 -68 -6 -76Q21 -86 34 -62Q31 -89 -6 -76Q15 -102 27 -94Q9 -106 -6 -76Q-14 -104 -36 -98Q-19 -93 -6 -76"/></g></defs>
+<path fill="#316b56" d="M0 98Q130 31 240 65T440 42T660 30V160H0"/>
+<circle cx="458" cy="66" r="37" fill="#f9d686"/>
+<path fill="#619565" d="M0 120Q200 10 400 81T660 50V160H0"/>
+<path fill="#a4c974" d="M0 160Q330 57 660 115V160"/>
+<path fill="#38815d" d="M200 160Q470 47 660 95V160"/>
+<path fill="url(#lines)" d="M200 160Q470 47 660 95V160"/>
+<path fill="#205d48" d="M70 160Q260 52 590 160"/>
+<path stroke="#639860" stroke-width="4" fill="none" d="M210 160Q320 75 555 160M250 160Q330 85 520 160M290 160Q350 95 490 160M330 160Q350 110 450 160"/>
+<use href="#p" transform="translate(565 110)"/><use href="#p" transform="translate(618 105) scale(.72)"/><use href="#p" transform="translate(352 97) scale(.48)"/><path fill="#144b3c" d="M440 160Q540 92 660 96V160"/>
+<rect width="365" height="160" fill="url(#fade)"/></svg></aside>
+<div id=notice></div><div id=stats></div><section id=panel style="padding:20px">Loading project…</section></main></div><dialog id=modal></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),ph=['','Project preparation','Scope discovery / Digital discovery','Classroom pilot / Explore / Fit to standard','User acceptance testing / Realize','Go-live & support / Deploy','Service level agreement'],fields=['WBS|Activity|Responsibility|Status|Mode|Total|Planned start|Planned end|Actual start|Actual end|Remarks','ID|Training session|Target audience|Planned start|Planned end|Mode|Status','Log ID|Activity date|Activity / Meeting|Discussion|Outcome|Status|Follow-up|Evidence'].map(x=>x.split('|')),statuses=['Completed','In Progress','Not Yet Due','On Hold','Blocked','Cancelled'],today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Colombo'}),done=r=>r[3]=='Completed',late=r=>r[7]&&r[7]<today&&!done(r)&&r[3]!='Cancelled',opt=(a,v)=>a.map(x=>'<option '+(x==v?'selected':'')+'>'+esc(x)+'</option>').join(''),date=x=>/^\d{4}-/.test(x)?new Date(x+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):esc(x)||'—'
+const names=['Project plan','Training','Project log','Project team','Master data','Opening balances','Development','Initial scope','Additional requirements','Reports','Formats','Revision history','Session tracker','Team updates']
+const migration='ID|Item|Environment|Module|Assignee|Status|Template sent|Due date|Received date|Amended date|Upload date|Sent for confirmation|Confirmed date|Version|File reference|Remarks'
+const work='ID|Title|Module|Assignee|Status|Progress %|Start date|Due date|Completed date|Priority|Related WBS|Requirement ID|Description|Test result|Approval date|Reference|Remarks'
+fields[0].push('Assignee','Progress %')
+fields.push(...['Member ID|Name|Email|Role|Organization',migration,migration,work+'|Transport ID|UAT date|Live date','ID|Requirement|Module|Assignee|Scope decision|Status|Raised date|Due date|Acceptance criteria|Related WBS|Reference|Remarks','ID|Requirement|Module|Assignee|Status|Raised date|Due date|Requested by|Priority|Value|Currency|Approval|Approved by|Approval date|Impact days|Completed date|Related WBS|Description|Remarks|Reference',work+'|Report type|Frequency',work+'|Document type|Output format'].map(s=>s.split('|')))
+fields.push([], 'ID|Session title|Start date|End date|Participants|Purpose|Session summary|Status|Facilitator|Follow-up|Submitted by|Assignee'.split('|'),'ID|Activity or WBS|Start date|End date|Submitted by|Reported status|Update summary|Status|Review notes'.split('|'))
+const states=['Pending','Ongoing','Overdue','Future','Completed','Cancelled'],key=(i,k)=>fields[i].indexOf(k),get=(r,k,i=t)=>r[key(i,k)]||'',member=id=>data[3].find(r=>r[0]==id),pct=r=>done(r)?100:Number(r[12]||0)
+function bucket(r,d){
+if(done(r))return 'Completed'
+if(r[3]=='Cancelled')return 'Cancelled'
+if(r[7]&&r[7]<d)return 'Overdue'
+if(r[3]=='In Progress'||r[8]&&r[8]<=d)return 'Ongoing'
+if(r[6]>d)return 'Future'
+return 'Pending'}
+let data,rev,t=0,historyRows,view=false,env='UAT',closed=new Set(),asof=today
+const stamp=x=>new Date(x).toLocaleString('en-GB',{timeZone:'Asia/Colombo'}),choices=(list,v)=>list.map(([id,name])=>'<option value="'+esc(id)+'" '+(id==v?'selected':'')+'>'+esc(name)+'</option>').join(''),team=()=>data[3].map(r=>[r[0],r[1]+' · '+r[0]]),migrationTab=()=>t==4||t==5
+async function load(v=null,page=0){
+try{let x=await(await fetch('/plan'+(v===null?'':'?v='+v))).json()
+data=fields.map((f,i)=>x.data[i]||[]);rev=x.rev;historyRows=x.history;view=v!==null;asof=view?new Date(historyRows.find(h=>h.rev==rev).stamp).toLocaleDateString('sv-SE',{timeZone:'Asia/Colombo'}):today;if(location.pathname=='/presentation')review();else go(page)}
+catch{alert('Could not load the plan. Reload to retry.')}}
+function go(n,f=''){
+if(!data)return
+t=n;closed.clear()
+if(!view&&location.pathname!=(n==12?'/sessions':'/workspace'))history.replaceState(null,'',n==12?'/sessions':'/workspace')
+$('menu').innerHTML= [0,12,13,3,1,2,4,5,6,7,8,9,10,11].map(i=>({0:'<small>PROJECT</small>',4:'<small>DATA MIGRATION</small>',6:'<small>DELIVERY</small>',11:'<small>CHANGES</small>'}[i]||'')+'<button class="'+(i==n?'active':'')+'" onclick="go('+i+')">'+names[i]+(i==13?' ('+data[i].filter(x=>x[7]=='Pending review').length+')':'')+'</button>').join('')
+$('notice').innerHTML=view?'<p class=warn>Viewing revision '+rev+' · Read only &nbsp; <button onclick="load(null,t)">Return to current</button></p>':''
+$('panel').style.padding=0
+if(n==11){$('stats').innerHTML='';$('panel').innerHTML='<div class=row><h2>Revision history</h2><button onclick="load(null,11)">Refresh</button></div><p>Each save captures the full workspace. Times are in Sri Lanka time.</p><div class=scroll><table><tr><th>Revision</th><th>Change</th><th>Saved</th><th></th></tr>'+historyRows.map(h=>'<tr onclick="load('+h.rev+')"><td>R'+h.rev+'</td><td>'+esc(h.note)+'</td><td>'+stamp(h.stamp)+'</td><td><button>View snapshot</button></td></tr>').join('')+'</table></div>';return}
+let st=[...new Set(data[t].map(r=>get(r,'Status')).filter(Boolean))]
+$('panel').innerHTML='<div class=row><h2>'+names[t]+'</h2><button onclick="csv()">↓ Export CSV</button>'+(view?'':'<button class=green onclick="edit(-1)">＋ Add '+['task','session','entry','member','item','balance','task','requirement','requirement','report','format','','session','update'][t]+'</button>')+'</div><div class=row>'+(migrationTab()?['UAT','Live'].map(x=>'<button class="'+(env==x?'green':'')+'" onclick="env=this.textContent;go(t)">'+x+'</button>').join(''):'')+'<input id=q type=search placeholder="Search records…" oninput="draw()">'+(!t?'<select id=phase onchange="draw()">'+opt(['All phases',...ph.slice(1)])+'</select>':'')+(key(t,'Assignee')>=0?'<select id=person onchange="draw()">'+choices([['','All assignees'],['-','Unassigned'],...team()])+'</select>':'')+(t==3?'':'<select id=status onchange="draw()">'+opt(t?['All statuses',...st]:['All activities',...states],f)+'</select>')+'</div><div id=subtitle></div><div class=scroll id=grid></div>'
+draw()}
+function filtered(){
+return data[t].filter(r=>(!migrationTab()||r[2]==env)&&(!t?!$('phase').selectedIndex||$('phase').selectedIndex==r[0].split('.')[0]:true)&&(!$('person')?.value||$('person').value==(get(r,'Assignee')||'-'))&&(!$('status')?.selectedIndex||$('status').value==(t?get(r,'Status'):bucket(r,asof)))&&[...r,member(get(r,'Assignee'))?.[1]].join(' ').toLowerCase().includes($('q').value.toLowerCase()))}
+function draw(){
+let a=data[0],rows=filtered(),c=a.filter(done).length
+$('stats').innerHTML=t?'':states.slice(0,5).map((x,i)=>'<article class="s'+i+'" onclick="go(0,\''+x+'\')">'+x+'<b>'+a.filter(r=>bucket(r,asof)==x).length+'</b></article>').join('')
+$('subtitle').innerHTML='<p>'+rows.length+' records'+(!t?' · '+c+' of '+a.length+' complete ('+(100*c/a.length).toFixed(1)+'%) &nbsp; Schedule date <input type=date value="'+asof+'" onchange="asof=this.value||today;draw()"> <br>Uses selected revision statuses. Overdue takes precedence over ongoing. For past updates, open Revision history.':t==3?' · Add a member, then assign them from the project plan. Email opens a draft in your mail app.':'')+'</p>'
+if(t==12){
+$('subtitle').innerHTML='<p>'+rows.length+' sessions · '+rows.filter(r=>r[7]=='Pending review').length+' awaiting review</p>'
+$('grid').innerHTML=rows.length?rows.slice().sort((a,b)=>b[2].localeCompare(a[2])).map(r=>'<div class="session"><div class="row"><h2>'+esc(r[1])+'</h2><em class="done">'+esc(r[7])+'</em><button onclick="edit('+data[12].indexOf(r)+')">'+(view?'View':'Edit session')+'</button></div><p>'+esc(r[0])+' · '+date(r[2])+(r[3]&&r[3]!=r[2]?' – '+date(r[3]):'')+'</p>'+[4,5,6,9].map(j=>'<div class="detail"><b>'+fields[12][j]+'</b><div>'+esc(r[j]||'—')+'</div></div>').join('')+'</div>').join(''):'<div class="session"><h2>No matching sessions</h2><p>Use Add session to record a meeting, workshop or training session.</p></div>'
+return}
+let cols=[[0,1,11,6,7,3,12],[0,1,2,3,4,5,6],[0,2,1,5],[0,1,2,3,4],[0,1,3,4,7,5],[0,1,3,4,7,5],[0,1,3,7,4,5],[0,1,2,4,5,7],[0,1,4,6,9,10,11],[0,1,3,7,4,5],[0,1,3,7,4,5],[],[0,1,2,3,4,7],[0,1,2,4,5,7]][t]
+let s='<table><thead><tr>'+cols.map(i=>'<th>'+fields[t][i]+'</th>').join('')+'<th></th></tr></thead><tbody>'
+for(let p of t?[0]:[1,2,3,4,5,6]){
+let group=rows.filter(r=>t||r[0].split('.')[0]==p)
+if(!group.length)continue
+if(!t){let k=group.filter(done).length;s+='<tr class=phase onclick="toggle('+p+')"><td colspan=8><span>'+k+' / '+group.length+' <progress value="'+k+'" max="'+group.length+'"></progress></span>'+(closed.has(p)?'›':'⌄')+' &nbsp; '+p+'. '+ph[p]+'</td></tr>'}
+if(!closed.has(p))for(let r of group){
+let id=data[t].indexOf(r),m=member(get(r,'Assignee'))
+s+='<tr onclick="edit('+id+')">'+cols.map(i=>{
+let k=fields[t][i],v=r[i]||'',over=!t?bucket(r,asof)=='Overdue':get(r,'Due date')&&get(r,'Due date')<today&&!['Completed','Confirmed','Cancelled','Rejected'].includes(get(r,'Status'))
+return '<td>'+(k=='Status'?'<em class="'+(over?'late':v=='Completed'||v=='Confirmed'?'done':v=='In Progress'?'doing':'')+'">'+esc(v||'Unspecified')+'</em>'+(over?'<br><small style="color:#bb4837">OVERDUE</small>':''):k=='Assignee'?esc(m?.[1]||'Unassigned')+(!t?'<br>'+esc(r[2]):''):k=='Progress %'?(!t?pct(r):v||0)+'%':date(v))+'</td>'}).join('')+'<td><button onclick="event.stopPropagation();edit('+id+')">'+(view?'View':'Edit')+'</button> '+(!view&&m?.[2]?'<button onclick="event.stopPropagation();mail('+id+')">Email</button>':'')+'</td></tr>'}}
+$('grid').innerHTML=s+'</tbody></table>'+(rows.length?'':'<p>No records in this view.</p>')}
+function toggle(p){closed.has(p)?closed.delete(p):closed.add(p);draw()}
+function mail(i){let r=data[t][i],m=member(get(r,'Assignee')),due=get(r,'Due date')||(t==12?r[3]:r[7]),title=r[0]+' · '+r[1]
+location.href='mailto:'+encodeURIComponent(m[2]).replace('%40','@')+'?subject='+encodeURIComponent('KAP reminder – '+title)+'&body='+encodeURIComponent('Hi '+m[1]+',\n\nPlease update the following Kandetiya Agro activity.\n'+names[t]+' '+get(r,'Environment')+'\n'+title+'\nStatus: '+get(r,'Status')+'\nDue: '+(due||'To be agreed')+'\n\nPlease confirm progress and any blockers.\nThank you.')}
+function edit(i){
+let m=$('modal'),a=data[t],r=a[i]||[],prefix=['','T','LOG-','M','MD','OB','DEV','REQ','CR','REP','FMT','','SES-','UPD-'][t],num=a.length+1
+while(a.some(x=>x[0]==prefix+num))num++
+let lists={'Status':['Pending review','Reviewed','Scheduled','Held',...statuses,'Pending','In Review','Approved','Rejected','Testing','Released','Template shared','Received','Amended','Uploaded','Awaiting confirmation','Confirmed'],'Environment':['UAT','Live'],'Priority':['Normal','High','Critical','Low'],'Scope decision':['Under review','In scope','Out of scope','Deferred'],'Approval':['Pending','Approved','Rejected','Deferred']}
+m.innerHTML='<form><h2 class=wide>'+(view?'View':i<0?'Add':'Edit')+' · '+names[t]+'</h2>'+fields[t].map((k,j)=>{
+let v=r[j]??(j==0&&t?prefix+num:k=='Environment'?env:k=='Currency'?'LKR':k=='Status'?'Pending':k=='Progress %'?done(r)?100:0:''),long=['Session summary','Purpose','Participants','Update summary','Review notes','Description','Remarks','Outcome','Discussion','Acceptance criteria','Follow-up'].includes(k),type=k=='Email'?'email':k.endsWith(' date')&&k!='Activity date'||['Template sent','Sent for confirmation','Planned start','Planned end','Actual start','Actual end'].includes(k)?'date':['Progress %','Value','Impact days'].includes(k)?'number':'text'
+return '<label class="'+(long||j==1?'wide':'')+'">'+k+(k=='Assignee'?'<select>'+choices([['','Unassigned'],...team()],v)+'</select>':lists[k]?'<select>'+opt([...new Set(['',...lists[k],v])],v)+'</select>':long?'<textarea>'+esc(v)+'</textarea>':'<input type='+type+' '+(j==0||j==(t==2?2:1)||k=='Email'?'required ':'')+(j==0&&i>=0?'readonly ':'')+(k=='WBS'?'placeholder="e.g. 3.19" pattern="[1-6][.][0-9]+" ':k=='Progress %'?'min=0 max=100 ':type=='number'?'step=any ':'')+'value="'+esc(v)+'">')+'</label>'}).join('')+(view?'':'<label class=wide>Revision note<input placeholder="Reason for change or update"></label>')+'<div class="wide row" style="padding:0;justify-content:flex-end"><button type=button onclick="modal.close()">Close</button>'+(view?'':'<button class=green>Save changes</button>')+'</div></form>'
+let inputs=[...m.querySelectorAll('input,select,textarea')]
+if(view)inputs.forEach(x=>x.disabled=true)
+if(t==12&&!view){
+inputs[2].required=true
+inputs[4].placeholder='Enter names or select team members below'
+if(team().length){
+let select=document.createElement('select')
+select.innerHTML=choices([['','Add a team member…'],...team()])
+select.onchange=()=>{let name=member(select.value)?.[1];if(name)inputs[4].value=[...new Set([...inputs[4].value.split(',').map(x=>x.trim()).filter(Boolean),name])].join(', ');select.value=''}
+inputs[4].after(select)}
+}
+m.showModal()
+let si=key(t,'Status'),pi=key(t,'Progress %')
+if(pi>=0)inputs[si].onchange=()=>{if(inputs[si].value=='Completed')inputs[pi].value=100;else if(inputs[pi].value==100)inputs[pi].value=0}
+m.querySelector('form').onsubmit=async e=>{
+e.preventDefault();if(view)return
+let v=inputs.map(x=>x.value.trim()),reason=v.pop(),copy=structuredClone(data)
+if(!v[0]||!v[t==2?2:1]||a.some((x,n)=>n!=i&&x[0]==v[0]))return alert('Enter a unique ID and a title.')
+if(migrationTab()&&!v[2]||si>=0&&!v[si])return alert('Select an environment and status where applicable.')
+if(pi>=0&&v[si]=='Completed')v[pi]='100'
+if(pi>=0&&v[pi]==100&&v[si]!='Completed')return alert('Set status to Completed for 100% progress.')
+for(let [j,k] of !t?[[6,7],[8,9]]:t==1?[[3,4]]:t>=12?[[2,3]]:[[key(t,'Start date'),key(t,'Due date')],[key(t,'Raised date'),key(t,'Due date')],[key(t,'Start date'),key(t,'Completed date')]])if(v[j]&&v[k]&&v[j]>v[k])return alert(fields[t][k]+' cannot precede '+fields[t][j])
+copy[t][i<0?a.length:i]=v
+if(!t)copy[t].sort((a,b)=>a[0].localeCompare(b[0],'en',{numeric:true}))
+let note=names[t]+' · '+v[0]+' '+v[t==2?2:1]+' · '+(i<0?'Added':fields[t].map((k,j)=>v[j]!=(r[j]||'')?k+' ('+(r[j]||'—')+' → '+(v[j]||'—')+')':'').filter(Boolean).join(', ')||'Saved')+(reason?' · '+reason:'')
+let b=m.querySelector('.green');b.disabled=true
+try{let x=await(await fetch('/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev,data:copy,note})})).json()
+if(!x.ok)return alert('Another update was saved. Reload before editing.')
+rev++;data=copy;historyRows.unshift({rev,stamp:x.stamp,note});m.close();if(migrationTab())env=v[2];go(t)
+}catch{alert('Unable to confirm save. Reload to verify.')}finally{b.disabled=false}
+}}
+function csv(){let a=document.createElement('a');a.download='KAP-'+names[t]+(migrationTab()?'-'+env:'')+'-R'+rev+'.csv';let col=[...fields[t],'Assigned name',...(!t?['Schedule status '+asof]:[])];a.href=URL.createObjectURL(new Blob(['\ufeff'+[col,...filtered().map(r=>[...fields[t].map((k,i)=>k=='Progress %'&&!t?pct(r):r[i]||''),member(get(r,'Assignee'))?.[1]||'',...(!t?[bucket(r,asof)]:[])])].map(r=>r.map(x=>'"'+(/^[=+@-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click()}
+function review(){
+document.body.classList.add('review')
+document.body.insertAdjacentHTML('beforeend',`<div id="meeting"><div id="controls"><a href="/workspace">← Workspace</a><select id="topic"></select><select id="scope">${opt(['All phases',...ph.slice(1)])}</select><button onclick="location.reload()">Refresh</button><button onclick="print()">Print / PDF</button><button class="green" id="present">Present</button></div><div id="slides"></div><div id="turn"><button id="back">← Previous</button><span id="counter"></span><button id="next">Next →</button></div></div>`)
+const colors=['#a0abb6','#3883c8','#c64e3c','#b5cae0','#13846b','#6c6a80'],phaseNames=['Preparation','Discovery','Explore / CRP','Realize / UAT','Go-live & support','Service agreement'],day=86400000,time=x=>Date.parse(x),valid=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(time(x)),iso=x=>new Date(x).toISOString().slice(0,10),start=r=>r[6],end=r=>r[7],phase=r=>+r[0].split('.')[0],state=r=>bucket(r,today),num=(a,f)=>a.filter(f).length,pc=(c,n)=>n?Math.round(1000*c/n)/10+'%':'—',color=r=>colors[states.indexOf(state(r))],track=(n,total,c='#13846b')=>'<div class="rail"><i style="width:'+(total?100*n/total:0)+'%;background:'+c+'"></i></div>',metric=(k,v)=>'<div class="metric"><strong>'+v+'</strong>'+k+'</div>',kpis=(...pairs)=>'<div class="kpis">'+pairs.map(x=>metric(...x)).join('')+'</div>',legend=states.map((s,i)=>'<span><i style="background:'+colors[i]+'"></i>'+s+'</span>').join(''),group=(label,value,bar)=>'<div class="grp"><div>'+esc(label)+'</div>'+bar+'<b>'+value+'</b></div>',pages=[]
+let pos=location.hash=='#gantt'?1:0
+function page(title,body,foot){pages.push({title,body,foot})}
+function build(){
+pages.length=0
+let p=$('scope').selectedIndex,a=data[0].filter(r=>!p||phase(r)==p),groups=phaseNames.map((label,i)=>({label,rows:a.filter(r=>phase(r)==i+1)})).filter(x=>x.rows.length),complete=num(a,done),lateRows=a.filter(r=>state(r)=='Overdue').sort((a,b)=>end(a).localeCompare(end(b))),due=a.filter(r=>!done(r)&&r[3]!='Cancelled'&&valid(end(r))&&end(r)>=today&&time(end(r))<=time(today)+14*day).sort((a,b)=>end(a).localeCompare(end(b))),missing=a.filter(r=>!valid(start(r))||!valid(end(r))),counts=states.map(s=>num(a,r=>state(r)==s))
+let split='<div class="mix">'+counts.map((n,i)=>n?'<div style="background:'+colors[i]+';width:'+n/a.length*100+'%"></div>':'').join('')+'</div>'
+page('Project overview',kpis(['Activities',a.length],['Completed',complete],['Completion',pc(complete,a.length)],['Overdue',lateRows.length],['Due within 14 days',due.length])+'<div class="duo"><div><h3>Completion by phase</h3>'+groups.map(g=>group(g.label,num(g.rows,done)+' / '+g.rows.length,track(num(g.rows,done),g.rows.length))).join('')+'</div><div><h3>Activity status</h3>'+split+states.map((s,i)=>'<div class="line"><span><i style="background:'+colors[i]+'"></i>'+s+'</span><b>'+counts[i]+'</b></div>').join('')+'</div></div>','Completion counts finished activities equally. Overdue takes priority over ongoing. The denominator includes cancelled activities.')
+let dates=a.flatMap(r=>r.slice(6,10)).filter(valid).sort(),first=(dates[0]||today).slice(0,7)+'-01',last=(dates.at(-1)||today).slice(0,7)+'-01',lo=time(first),hi=new Date(time(last));hi.setUTCMonth(hi.getUTCMonth()+1)
+let width=x=>100*(x-lo)/(hi-lo),ticks=[],dt=new Date(lo)
+while(+dt<hi){ticks.push(+dt);dt.setUTCMonth(dt.getUTCMonth()+1)}
+let axis=ticks.filter((_,i)=>i%Math.ceil(ticks.length/12)==0).map(x=>'<span style="left:'+width(x)+'%">'+new Date(x).toLocaleDateString('en-GB',{month:'short',year:'2-digit',timeZone:'UTC'})+'</span>').join('')
+let marker=time(today)>=lo&&time(today)<hi?'<u style="left:'+width(time(today))+'%"></u>':''
+function bar(s,e,c,y=28,h=38){
+if(!valid(s)&&!valid(e))return ''
+let l=width(time(valid(s)?s:e)),right=width(time(valid(e)?e:s)+day)
+return '<i title="'+date(s)+' – '+date(e)+'" style="background:'+c+';left:'+l+'%;width:'+Math.max(0,right-l)+'%;top:'+y+'%;height:'+h+'%"></i>'}
+function gantt(rows){
+return '<div class="gantt"><b>Activity</b><div class="axis">'+axis+'</div>'+rows.map(([label,chart])=>'<div class="glabel">'+label+'</div><div class="lane">'+chart+marker+'</div>').join('')+'</div>'}
+page('Project Gantt',gantt(groups.map(g=>{let d=g.rows.flatMap(r=>r.slice(6,8)).filter(valid).sort();return ['<b>'+g.label+'</b><br>'+(d.length?date(d[0])+' – '+date(d.at(-1)):'No dates'),bar(d[0],d.at(-1),'#177961')]}))+'<div class="caption">Planned phase spans · Red line marks today when in range · '+missing.length+' activities lack a start or end date.</div>','Phase spans use the earliest and latest recorded planned dates. Select a phase to see its task schedule at the end of the deck.')
+function table(title,rs){
+for(let j=0;j<Math.max(1,rs.length);j+=7)page(title+(j?' · '+(j/7+1):''),rs.length?'<table><tr><th>WBS</th><th>Activity</th><th>Responsibility</th><th>Planned end</th><th>Timing</th></tr>'+rs.slice(j,j+7).map(r=>{let n=(time(end(r))-time(today))/day;return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2]||'Unassigned')+'</td><td>'+date(end(r))+'</td><td style="color:'+(n<0?'#b43b2b':'#106b55')+'">'+(n<0?-n+' days late':n?'In '+n+' days':'Today')+'</td></tr>'}).join('')+'</table>':'<p>No matching activities.</p>','Only open activities with planned end dates are included. Dates use Sri Lanka time.')}
+table('Overdue activities',lateRows);table('Due today and in the next 14 days',due)
+let owners=[...new Set(a.map(r=>r[2].replaceAll(' ','')||'Unassigned'))].map(o=>[o,a.filter(r=>(r[2].replaceAll(' ','')||'Unassigned')==o)]).sort((a,b)=>b[1].length-a[1].length)
+for(let j=0;j<owners.length;j+=7)page('Workload by responsibility',owners.slice(j,j+7).map(([o,rs])=>group(o,rs.length+' tasks · '+num(rs,r=>state(r)=='Overdue')+' late',track(rs.length,a.length,'#327eac'))).join(''),'Bar length shows the share of selected activities. Joint responsibilities are grouped together.')
+function summary(i,label,rs=data[i]){
+let finished=num(rs,r=>['Confirmed','Completed','Held','Released'].includes(get(r,'Status',i))),waiting=num(rs,r=>get(r,'Status',i)=='Pending review')
+return group(label,rs.length?finished+' / '+rs.length+(waiting?' · '+waiting+' to review':''):'No records',track(finished,rs.length))}
+page('Data migration readiness',['UAT','Live'].map(e=>'<h3>'+e+'</h3>'+[4,5].map(i=>summary(i,names[i],data[i].filter(r=>r[2]==e))).join('')).join(''),'Project-wide registers. Bars count confirmed, completed or released records. Empty registers have no recorded progress.')
+page('Delivery and scope',[6,9,10,7,8].map(i=>summary(i,names[i])).join('')+kpis(['In scope',num(data[7],r=>r[4]=='In scope')],['Additional requests',data[8].length],['Approved requests',num(data[8],r=>r[11]=='Approved')]),'Project-wide registers. Bars count completed, confirmed or released items. Approval is tracked separately.')
+page('Sessions and training',kpis(['Team members',data[3].length],['Sessions',data[12].length],['Training records',data[1].length],['Team updates',data[13].length])+summary(12,'Sessions')+summary(1,'Training')+'<h3>Most recent sessions by start date</h3>'+data[12].slice().sort((a,b)=>b[2].localeCompare(a[2])).slice(0,3).map(r=>'<div class="line">'+esc(r[1])+'<b>'+date(r[2])+' · '+esc(r[7])+'</b></div>').join(''),'Project-wide records. Held and completed sessions count toward progress. Participant names and session notes are omitted.')
+for(let g of groups)for(let j=0;j<g.rows.length;j+=7)page(g.label+' · Task Gantt '+(1+j/7),gantt(g.rows.slice(j,j+7).map(r=>['<b>'+esc(r[0])+'</b> '+esc(r[1]),bar(r[6],r[7],color(r),23,33)+bar(r[8],r[9],'#193b4b',65,15)+(!valid(r[6])&&!valid(r[7])?'<small>Unscheduled</small>':'')]))+'<div class="caption">'+legend+'</div>','Status colours show planned dates. Navy lines show actual dates. A single recorded date appears as a point. Red marks today.')
+$('topic').innerHTML=pages.map((x,i)=>'<option>'+ (i+1)+' · '+esc(x.title)+'</option>').join('')
+$('slides').innerHTML=pages.map((x,i)=>'<section class="sheet"><div class="eyebrow">KANDETIYA AGRO &nbsp; / &nbsp; SAP S/4HANA PUBLIC CLOUD <span>'+date(today)+' · R'+rev+(p&&!['Delivery and scope','Data migration readiness','Sessions and training'].includes(x.title)?' · '+phaseNames[p-1]:'')+'</span></div><h1>'+esc(x.title)+'</h1>'+x.body+'<footer>'+esc(x.foot)+'<b>'+(i+1)+' / '+pages.length+'</b></footer></section>').join('')
+show(pos)}
+function show(n){pos=Math.max(0,Math.min(n,pages.length-1));Array.from($('slides').children).forEach((el,i)=>el.hidden=i!==pos);$('topic').selectedIndex=pos;$('counter').textContent=(pos+1)+' / '+pages.length;$('back').disabled=!pos;$('next').disabled=pos==pages.length-1}
+$('topic').onchange=e=>show(e.target.selectedIndex);$('scope').onchange=()=>{pos=1;build()};$('back').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1)
+$('present').onclick=()=>{document.body.classList.add('presenting');document.documentElement.requestFullscreen?.().catch(()=>{})}
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.body.classList.remove('presenting')}
+document.onkeydown=e=>{if(e.target.tagName=='SELECT')return;if(e.key=='Escape')document.body.classList.remove('presenting');if(e.key=='ArrowRight')show(pos+1);if(e.key=='ArrowLeft')show(pos-1)}
+build()}
+
+load(null,location.pathname=="/sessions"?12:0)
+</script>
+<style>
+.layout{display:grid;grid-template-columns:212px minmax(0,1fr);max-width:1660px;margin:auto}#menu{background:white;border-right:1px solid #dde7e0;padding:12px;min-height:100vh}#menu small{display:block;margin:20px 10px 8px;color:#73897e;font-size:10px}#menu button{display:block;width:100%;border:0;text-align:left;padding:12px 10px;font-size:13px}#menu .active{background:#e2f3e8;font-weight:bold}main{min-width:0;width:95%}#stats{grid-template-columns:repeat(5,1fr);gap:12px}article{border-top:3px solid #91a59c}.s1{border-top-color:#5097cd}.s2{border-top-color:#dc775c}.s2 b{color:#bc4934}.s3{border-top-color:#a49aca}.s4{border-top-color:#339669}p{margin:15px 22px;color:#61736b;font-size:13px;line-height:1.7}.warn{background:#fff3ce;padding:12px}td,th{padding:13px 10px}td:nth-child(5){white-space:normal;max-width:230px;overflow-wrap:anywhere}td:nth-child(2){min-width:185px;overflow-wrap:anywhere}td button{padding:6px 8px;font-size:12px}td small{display:inline-block;margin-top:10px;font-size:9px}dialog{width:650px}aside{padding:25px}h1{font-size:28px}#subtitle input{padding:5px}#q{width:205px}
+@media(max-width:1050px){.layout{display:block}#menu{display:flex;overflow:auto;min-height:auto;padding:6px}#menu small{display:none}#menu button{white-space:nowrap;width:auto}#stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}article{padding:10px}nav span:not(.avatar){display:none}nav{padding:14px}}
+</style>
+<style>.sessionLink{background:#e2f3e8;color:#127555;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold}.session{border-top:1px solid #dae5de;padding:20px;overflow-wrap:anywhere}.session .row{padding:0}.session p{margin:10px 0}.detail{display:grid;grid-template-columns:145px 1fr;padding:10px 0;border-top:1px solid #eef3ef;line-height:1.55;white-space:pre-wrap}.detail b{color:#407062}nav{height:auto;min-height:72px;padding:12px 0;gap:14px}@media(max-width:600px){.detail{display:block}}</style><style>
+.review>header,.review>.layout,.presenting #controls{display:none}
+#meeting{max-width:1420px;margin:auto;padding:1.4vw;color:#173a34}
+#controls,#turn,.eyebrow,.sheet footer,.line,.kpis,.caption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#controls,#turn{justify-content:center;padding:10px 0}
+#controls a{color:#15694f}
+#controls select{max-width:24vw}
+.sheet{padding:2.4em 3em;border-top:.46em solid #18795d;min-height:51vw;font-size:clamp(13px,1.31vw,21px);position:relative;overflow:auto;padding-bottom:5em}
+.sheet h1{font-size:2em;margin:.65em 0 .8em}
+.eyebrow{font-size:.78em;letter-spacing:.08em;color:#167258;font-weight:bold}
+.sheet footer{position:absolute;bottom:1.6em;left:4em;right:4em;color:#54736a;font-size:.76em;flex-wrap:nowrap}
+.sheet footer b{white-space:nowrap}
+.metric{flex:1;background:#eef5f1;border-radius:10px;padding:1em;font-size:.88em}
+.metric strong{display:block;font-size:2em;margin-bottom:.18em;color:#106549}
+.duo{display:grid;grid-template-columns:1.35fr 1fr;gap:5%}
+.grp{display:grid;grid-template-columns:26% 1fr auto;gap:1em;align-items:center;min-height:3.1em;border-bottom:1px solid #edf1ef}
+.duo .grp{grid-template-columns:40% 1fr auto;font-size:.89em}
+.rail,.mix{height:.68em;background:#edf1f3;overflow:hidden;border-radius:8px}
+.rail i{display:block;height:100%}.mix{display:flex;height:1.2em;margin-bottom:.65em}
+.line{padding:.47em 0;border-bottom:1px solid #edf1ef;font-size:.92em}
+.line i,.caption i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.55em}
+.sheet h3{font-size:1.05em;margin:1.5em 0 .6em}
+.gantt{display:grid;grid-template-columns:32% 68%;font-size:.84em;align-items:stretch}
+.glabel,.lane{border-bottom:1px solid #e2eae7;min-height:3.74em;position:relative;line-height:1.25;padding:.55em .6em .55em 0}
+.axis{height:2em;position:relative}.axis span{position:absolute;font-size:.85em;white-space:nowrap}
+.lane{background:#f5f8f7;overflow:hidden}
+.lane i,.lane u{position:absolute;border-radius:4px;min-width:4px;max-width:100%}
+.lane u{height:100%;background:#d45240;top:0;min-width:2px}
+.lane small{color:#62736c;margin-left:1em}
+.caption{font-size:.8em;margin-top:1.3em}
+.sheet table{font-size:.9em;margin:0}.sheet td,.sheet th{font-size:inherit;padding:.84em .5em}.sheet td:nth-child(2){min-width:0}
+.presenting #meeting{max-width:none;padding:0}.presenting .sheet{min-height:92vh}.presenting #turn{padding:2px}
+@media(max-width:760px){.duo{display:block}.sheet{padding:18px 12px 85px}.sheet footer{left:12px;right:12px}.gantt{min-width:750px}#controls select{max-width:90%}}
+@page{size: 16in 9in;margin:0}
+@media print{body.review{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#controls,#turn{display:none}#meeting{padding:0;max-width:none}.sheet,.sheet[hidden]{display:block!important;break-after:page;border-radius:0;font-size:19px;height:9in;min-height:0;padding:2.2em 3em 4em;overflow:visible}.sheet:last-child{break-after:auto}.duo{display:grid}.gantt{min-width:0}}
+</style>
