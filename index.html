@@ -20,18 +20,38 @@ aside{position:relative;overflow:hidden;background:#123f36;color:white;border-ra
 <rect width="365" height="160" fill="url(#fade)"/></svg></aside>
 <div id=notice></div><div id=stats></div><section id=panel style="padding:20px">Loading project…</section></main></div><dialog id=modal></dialog>
 <script>
-const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),ph=['','Project preparation','Scope discovery / Digital discovery','Classroom pilot / Explore / Fit to standard','User acceptance testing / Realize','Go-live & support / Deploy','Service level agreement'],fields=['WBS|Activity|Responsibility|Status|Mode|Total|Planned start|Planned end|Actual start|Actual end|Remarks','ID|Training session|Target audience|Planned start|Planned end|Mode|Status','Log ID|Activity date|Activity / Meeting|Discussion|Outcome|Status|Follow-up|Evidence'].map(x=>x.split('|')),statuses=['Completed','In Progress','Not Yet Due','On Hold','Blocked','Cancelled'],today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Colombo'}),done=r=>r[3]=='Completed',late=r=>r[7]&&r[7]<today&&!done(r)&&r[3]!='Cancelled',opt=(a,v)=>a.map(x=>'<option '+(x==v?'selected':'')+'>'+esc(x)+'</option>').join(''),date=x=>/^\d{4}-/.test(x)?new Date(x+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):esc(x)||'—'
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),ph=['','Project preparation','Scope discovery / Digital discovery','Classroom pilot / Explore / Fit to standard','User acceptance testing / Realize','Go-live & support / Deploy','Service level agreement'],fields=['WBS|Activity|Responsibility|Status|Mode|Total|Planned start|Planned end|Actual start|Actual end|Remarks','ID|Training session|Target audience|Planned start|Planned end|Mode|Status','Log ID|Activity date|Activity / Meeting|Discussion|Outcome|Status|Follow-up|Evidence'].map(x=>x.split('|')),statuses=['Completed','In Progress','Not Yet Due','On Hold','Blocked','Cancelled'],colomboDay=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Colombo'}),done=r=>r[3]=='Completed',late=r=>r[7]&&r[7]<today&&!done(r)&&r[3]!='Cancelled',opt=(a,v)=>a.map(x=>'<option '+(x==v?'selected':'')+'>'+esc(x)+'</option>').join(''),date=x=>/^\d{4}-/.test(x)?new Date(x+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):esc(x)||'—'
 const names=['Project plan','Training','Project log','Project team','Master data','Opening balances','Development','Initial scope','Additional requirements','Reports','Formats','Revision history','Session tracker','Team updates']
 const migration='ID|Item|Environment|Module|Assignee|Status|Template sent|Due date|Received date|Amended date|Upload date|Sent for confirmation|Confirmed date|Version|File reference|Remarks'
 const work='ID|Title|Module|Assignee|Status|Progress %|Start date|Due date|Completed date|Priority|Related WBS|Requirement ID|Description|Test result|Approval date|Reference|Remarks'
 fields[0].push('Assignee','Progress %')
 fields.push(...['Member ID|Name|Email|Role|Organization',migration,migration,work+'|Transport ID|UAT date|Live date','ID|Requirement|Module|Assignee|Scope decision|Status|Raised date|Due date|Acceptance criteria|Related WBS|Reference|Remarks','ID|Requirement|Module|Assignee|Status|Raised date|Due date|Requested by|Priority|Value|Currency|Approval|Approved by|Approval date|Impact days|Completed date|Related WBS|Description|Remarks|Reference',work+'|Report type|Frequency',work+'|Document type|Output format'].map(s=>s.split('|')))
 fields.push([], 'ID|Session title|Start date|End date|Participants|Purpose|Session summary|Status|Facilitator|Follow-up|Submitted by|Assignee'.split('|'),'ID|Activity or WBS|Start date|End date|Submitted by|Reported status|Update summary|Status|Review notes'.split('|'))
-const states=['Pending','Ongoing','Overdue','Future','Completed','Cancelled'],key=(i,k)=>fields[i].indexOf(k),get=(r,k,i=t)=>r[key(i,k)]||'',member=id=>data[3].find(r=>r[0]==id),pct=r=>done(r)?100:Number(r[12]||0)
+let today=colomboDay()
+const states=['Pending','Ongoing','Overdue','Future','Completed','Due today','Cancelled'],key=(i,k)=>fields[i].indexOf(k),get=(r,k,i=t)=>r[key(i,k)]||'',member=id=>data[3].find(r=>r[0]==id),pct=r=>done(r)?100:Number(r[12]||0)
+function taskLabel(r,d){
+let state=bucket(r,d),auto=['','Not Yet Due','Automatic'].includes(r[3]||''),main=auto?state:r[3]
+let tag=state=='Overdue'?'late':state=='Due today'?'due':state=='Completed'?'done':state=='Ongoing'?'doing':''
+let info=state=='Overdue'?Math.round((Date.parse(d)-Date.parse(r[7]))/86400000)+'d late':!r[7]&&!['Completed','Cancelled'].includes(state)?'No deadline':''
+return '<em class="'+tag+'">'+esc(main)+'</em><div class="clock">'+[main!=state?state:'',info||(!r[7]?'':auto?'Auto':'')].filter(Boolean).join(' · ')+'</div>'
+}
+function advanceDay(){
+let nextDay=colomboDay()
+if(nextDay===today)return
+if(asof===today&&!view)asof=nextDay
+today=nextDay
+if(!data||view)return
+if(location.pathname=='/presentation'){location.reload();return}
+if(t!=11)draw()
+if($('previewDue'))$('previewDue').refresh()
+}
+setInterval(advanceDay,30000)
+window.addEventListener('focus',advanceDay)
 function bucket(r,d){
 if(done(r))return 'Completed'
 if(r[3]=='Cancelled')return 'Cancelled'
 if(r[7]&&r[7]<d)return 'Overdue'
+if(r[7]===d)return 'Due today'
 if(r[3]=='In Progress'||r[8]&&r[8]<=d)return 'Ongoing'
 if(r[6]>d)return 'Future'
 return 'Pending'}
@@ -56,8 +76,8 @@ function filtered(){
 return data[t].filter(r=>(!migrationTab()||r[2]==env)&&(!t?!$('phase').selectedIndex||$('phase').selectedIndex==r[0].split('.')[0]:true)&&(!$('person')?.value||$('person').value==(get(r,'Assignee')||'-'))&&(!$('status')?.selectedIndex||$('status').value==(t?get(r,'Status'):bucket(r,asof)))&&[...r,member(get(r,'Assignee'))?.[1]].join(' ').toLowerCase().includes($('q').value.toLowerCase()))}
 function draw(){
 let a=data[0],rows=filtered(),c=a.filter(done).length
-$('stats').innerHTML=t?'':states.slice(0,5).map((x,i)=>'<article class="s'+i+'" onclick="go(0,\''+x+'\')">'+x+'<b>'+a.filter(r=>bucket(r,asof)==x).length+'</b></article>').join('')
-$('subtitle').innerHTML='<p>'+rows.length+' records'+(!t?' · '+c+' of '+a.length+' complete ('+(100*c/a.length).toFixed(1)+'%) &nbsp; Schedule date <input type=date value="'+asof+'" onchange="asof=this.value||today;draw()"> <br>Uses selected revision statuses. Overdue takes precedence over ongoing. For past updates, open Revision history.':t==3?' · Add a member, then assign them from the project plan. Email opens a draft in your mail app.':'')+'</p>'
+$('stats').innerHTML=t?'':states.slice(0,6).map((x,i)=>'<article class="s'+i+'" onclick="go(0,\''+x+'\')">'+x+'<b>'+a.filter(r=>bucket(r,asof)==x).length+'</b></article>').join('')
+$('subtitle').innerHTML='<p>'+rows.length+' records'+(!t?' · '+c+' of '+a.length+' complete ('+(100*c/a.length).toFixed(1)+'%) &nbsp; Schedule date <input type=date value="'+asof+'" onchange="asof=this.value||today;draw()"> <br>Deadlines follow the planned end date in Sri Lanka. Select Edit to change dates or work status.':t==3?' · Add a member, then assign them from the project plan. Email opens a draft in your mail app.':'')+'</p>'
 if(t==12){
 $('subtitle').innerHTML='<p>'+rows.length+' sessions · '+rows.filter(r=>r[7]=='Pending review').length+' awaiting review</p>'
 $('grid').innerHTML=rows.length?rows.slice().sort((a,b)=>b[2].localeCompare(a[2])).map(r=>'<div class="session"><div class="row"><h2>'+esc(r[1])+'</h2><em class="done">'+esc(r[7])+'</em><button onclick="edit('+data[12].indexOf(r)+')">'+(view?'View':'Edit session')+'</button></div><p>'+esc(r[0])+' · '+date(r[2])+(r[3]&&r[3]!=r[2]?' – '+date(r[3]):'')+'</p>'+[4,5,6,9].map(j=>'<div class="detail"><b>'+fields[12][j]+'</b><div>'+esc(r[j]||'—')+'</div></div>').join('')+'</div>').join(''):'<div class="session"><h2>No matching sessions</h2><p>Use Add session to record a meeting, workshop or training session.</p></div>'
@@ -72,19 +92,28 @@ if(!closed.has(p))for(let r of group){
 let id=data[t].indexOf(r),m=member(get(r,'Assignee'))
 s+='<tr onclick="edit('+id+')">'+cols.map(i=>{
 let k=fields[t][i],v=r[i]||'',over=!t?bucket(r,asof)=='Overdue':get(r,'Due date')&&get(r,'Due date')<today&&!['Completed','Confirmed','Cancelled','Rejected'].includes(get(r,'Status'))
-return '<td>'+(k=='Status'?'<em class="'+(over?'late':v=='Completed'||v=='Confirmed'?'done':v=='In Progress'?'doing':'')+'">'+esc(v||'Unspecified')+'</em>'+(over?'<br><small style="color:#bb4837">OVERDUE</small>':''):k=='Assignee'?esc(m?.[1]||'Unassigned')+(!t?'<br>'+esc(r[2]):''):k=='Progress %'?(!t?pct(r):v||0)+'%':date(v))+'</td>'}).join('')+'<td><button onclick="event.stopPropagation();edit('+id+')">'+(view?'View':'Edit')+'</button> '+(!view&&m?.[2]?'<button onclick="event.stopPropagation();mail('+id+')">Email</button>':'')+'</td></tr>'}}
+return '<td>'+(!t&&k=='Status'?taskLabel(r,asof):k=='Status'?'<em class="'+(over?'late':v=='Completed'||v=='Confirmed'?'done':v=='In Progress'?'doing':'')+'">'+esc(v||'Unspecified')+'</em>'+(over?'<br><small style="color:#bb4837">OVERDUE</small>':''):k=='Assignee'?esc(m?.[1]||'Unassigned')+(!t?'<br>'+esc(r[2]):''):k=='Progress %'?(!t?pct(r):v||0)+'%':date(v))+'</td>'}).join('')+'<td><button onclick="event.stopPropagation();edit('+id+')">'+(view?'View':'Edit')+'</button> '+(!view&&m?.[2]?'<button onclick="event.stopPropagation();mail('+id+')">Email</button>':'')+'</td></tr>'}}
 $('grid').innerHTML=s+'</tbody></table>'+(rows.length?'':'<p>No records in this view.</p>')}
 function toggle(p){closed.has(p)?closed.delete(p):closed.add(p);draw()}
 function mail(i){let r=data[t][i],m=member(get(r,'Assignee')),due=get(r,'Due date')||(t==12?r[3]:r[7]),title=r[0]+' · '+r[1]
-location.href='mailto:'+encodeURIComponent(m[2]).replace('%40','@')+'?subject='+encodeURIComponent('KAP reminder – '+title)+'&body='+encodeURIComponent('Hi '+m[1]+',\n\nPlease update the following Kandetiya Agro activity.\n'+names[t]+' '+get(r,'Environment')+'\n'+title+'\nStatus: '+get(r,'Status')+'\nDue: '+(due||'To be agreed')+'\n\nPlease confirm progress and any blockers.\nThank you.')}
+location.href='mailto:'+encodeURIComponent(m[2]).replace('%40','@')+'?subject='+encodeURIComponent('KAP reminder – '+title)+'&body='+encodeURIComponent('Hi '+m[1]+',\n\nPlease update the following Kandetiya Agro activity.\n'+names[t]+' '+get(r,'Environment')+'\n'+title+'\nStatus: '+(t?get(r,'Status'):bucket(r,today))+'\nDue: '+(due||'To be agreed')+'\n\nPlease confirm progress and any blockers.\nThank you.')}
 function edit(i){
 let m=$('modal'),a=data[t],r=a[i]||[],prefix=['','T','LOG-','M','MD','OB','DEV','REQ','CR','REP','FMT','','SES-','UPD-'][t],num=a.length+1
 while(a.some(x=>x[0]==prefix+num))num++
 let lists={'Status':['Pending review','Reviewed','Scheduled','Held',...statuses,'Pending','In Review','Approved','Rejected','Testing','Released','Template shared','Received','Amended','Uploaded','Awaiting confirmation','Confirmed'],'Environment':['UAT','Live'],'Priority':['Normal','High','Critical','Low'],'Scope decision':['Under review','In scope','Out of scope','Deferred'],'Approval':['Pending','Approved','Rejected','Deferred']}
+if(t==0)lists.Status=['Automatic','Pending','In Progress','On Hold','Blocked','Completed','Cancelled']
 m.innerHTML='<form><h2 class=wide>'+(view?'View':i<0?'Add':'Edit')+' · '+names[t]+'</h2>'+fields[t].map((k,j)=>{
-let v=r[j]??(j==0&&t?prefix+num:k=='Environment'?env:k=='Currency'?'LKR':k=='Status'?'Pending':k=='Progress %'?done(r)?100:0:''),long=['Session summary','Purpose','Participants','Update summary','Review notes','Description','Remarks','Outcome','Discussion','Acceptance criteria','Follow-up'].includes(k),type=k=='Email'?'email':k.endsWith(' date')&&k!='Activity date'||['Template sent','Sent for confirmation','Planned start','Planned end','Actual start','Actual end'].includes(k)?'date':['Progress %','Value','Impact days'].includes(k)?'number':'text'
+let v=!t&&j==3&&(!r[j]||r[j]=="Not Yet Due")?"Automatic":r[j]??(j==0&&t?prefix+num:k=='Environment'?env:k=='Currency'?'LKR':k=='Status'?'Pending':k=='Progress %'?done(r)?100:0:''),long=['Session summary','Purpose','Participants','Update summary','Review notes','Description','Remarks','Outcome','Discussion','Acceptance criteria','Follow-up'].includes(k),type=k=='Email'?'email':k.endsWith(' date')&&k!='Activity date'||['Template sent','Sent for confirmation','Planned start','Planned end','Actual start','Actual end'].includes(k)?'date':['Progress %','Value','Impact days'].includes(k)?'number':'text'
 return '<label class="'+(long||j==1?'wide':'')+'">'+k+(k=='Assignee'?'<select>'+choices([['','Unassigned'],...team()],v)+'</select>':lists[k]?'<select>'+opt([...new Set(['',...lists[k],v])],v)+'</select>':long?'<textarea>'+esc(v)+'</textarea>':'<input type='+type+' '+(j==0||j==(t==2?2:1)||k=='Email'?'required ':'')+(j==0&&i>=0?'readonly ':'')+(k=='WBS'?'placeholder="e.g. 3.19" pattern="[1-6][.][0-9]+" ':k=='Progress %'?'min=0 max=100 ':type=='number'?'step=any ':'')+'value="'+esc(v)+'">')+'</label>'}).join('')+(view?'':'<label class=wide>Revision note<input placeholder="Reason for change or update"></label>')+'<div class="wide row" style="padding:0;justify-content:flex-end"><button type=button onclick="modal.close()">Close</button>'+(view?'':'<button class=green>Save changes</button>')+'</div></form>'
 let inputs=[...m.querySelectorAll('input,select,textarea')]
+if(!t){
+let box=document.createElement('div')
+box.className='wide deadlineBox';box.id='previewDue'
+box.refresh=()=>{let row=inputs.map(x=>x.value);box.innerHTML='<b>Schedule · '+date(asof)+'</b> &nbsp; '+taskLabel(row,asof)+'<div>Choose Automatic in Status to follow planned dates. A manual work status stays until you change it. Completed and cancelled tasks leave the due list.</div>'}
+m.querySelector('h2').after(box)
+m.querySelector('form').oninput=box.refresh
+box.refresh()
+}
 if(view)inputs.forEach(x=>x.disabled=true)
 if(t==12&&!view){
 inputs[2].required=true
@@ -115,11 +144,11 @@ if(!x.ok)return alert('Another update was saved. Reload before editing.')
 rev++;data=copy;historyRows.unshift({rev,stamp:x.stamp,note});m.close();if(migrationTab())env=v[2];go(t)
 }catch{alert('Unable to confirm save. Reload to verify.')}finally{b.disabled=false}
 }}
-function csv(){let a=document.createElement('a');a.download='KAP-'+names[t]+(migrationTab()?'-'+env:'')+'-R'+rev+'.csv';let col=[...fields[t],'Assigned name',...(!t?['Schedule status '+asof]:[])];a.href=URL.createObjectURL(new Blob(['\ufeff'+[col,...filtered().map(r=>[...fields[t].map((k,i)=>k=='Progress %'&&!t?pct(r):r[i]||''),member(get(r,'Assignee'))?.[1]||'',...(!t?[bucket(r,asof)]:[])])].map(r=>r.map(x=>'"'+(/^[=+@-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click()}
+function csv(){let a=document.createElement('a');a.download='KAP-'+names[t]+(migrationTab()?'-'+env:'')+'-R'+rev+'.csv';let col=[...fields[t],'Assigned name',...(!t?['Schedule status '+asof]:[])];a.href=URL.createObjectURL(new Blob(['\ufeff'+[col,...filtered().map(r=>[...fields[t].map((k,i)=>k=='Progress %'&&!t?pct(r):!t&&i==3&&r[i]=='Not Yet Due'?'Automatic':r[i]||''),member(get(r,'Assignee'))?.[1]||'',...(!t?[bucket(r,asof)]:[])])].map(r=>r.map(x=>'"'+(/^[=+@-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click()}
 function review(){
 document.body.classList.add('review')
 document.body.insertAdjacentHTML('beforeend',`<div id="meeting"><div id="controls"><a href="/workspace">← Workspace</a><select id="topic"></select><select id="scope">${opt(['All phases',...ph.slice(1)])}</select><button onclick="location.reload()">Refresh</button><button onclick="print()">Print / PDF</button><button class="green" id="present">Present</button></div><div id="slides"></div><div id="turn"><button id="back">← Previous</button><span id="counter"></span><button id="next">Next →</button></div></div>`)
-const colors=['#a0abb6','#3883c8','#c64e3c','#b5cae0','#13846b','#6c6a80'],phaseNames=['Preparation','Discovery','Explore / CRP','Realize / UAT','Go-live & support','Service agreement'],day=86400000,time=x=>Date.parse(x),valid=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(time(x)),iso=x=>new Date(x).toISOString().slice(0,10),start=r=>r[6],end=r=>r[7],phase=r=>+r[0].split('.')[0],state=r=>bucket(r,today),num=(a,f)=>a.filter(f).length,pc=(c,n)=>n?Math.round(1000*c/n)/10+'%':'—',color=r=>colors[states.indexOf(state(r))],track=(n,total,c='#13846b')=>'<div class="rail"><i style="width:'+(total?100*n/total:0)+'%;background:'+c+'"></i></div>',metric=(k,v)=>'<div class="metric"><strong>'+v+'</strong>'+k+'</div>',kpis=(...pairs)=>'<div class="kpis">'+pairs.map(x=>metric(...x)).join('')+'</div>',legend=states.map((s,i)=>'<span><i style="background:'+colors[i]+'"></i>'+s+'</span>').join(''),group=(label,value,bar)=>'<div class="grp"><div>'+esc(label)+'</div>'+bar+'<b>'+value+'</b></div>',pages=[]
+const colors=['#a0abb6','#3883c8','#c64e3c','#b5cae0','#13846b','#df9418','#6c6a80'],phaseNames=['Preparation','Discovery','Explore / CRP','Realize / UAT','Go-live & support','Service agreement'],day=86400000,time=x=>Date.parse(x),valid=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(time(x)),iso=x=>new Date(x).toISOString().slice(0,10),start=r=>r[6],end=r=>r[7],phase=r=>+r[0].split('.')[0],state=r=>bucket(r,today),num=(a,f)=>a.filter(f).length,pc=(c,n)=>n?Math.round(1000*c/n)/10+'%':'—',color=r=>colors[states.indexOf(state(r))],track=(n,total,c='#13846b')=>'<div class="rail"><i style="width:'+(total?100*n/total:0)+'%;background:'+c+'"></i></div>',metric=(k,v)=>'<div class="metric"><strong>'+v+'</strong>'+k+'</div>',kpis=(...pairs)=>'<div class="kpis">'+pairs.map(x=>metric(...x)).join('')+'</div>',legend=states.map((s,i)=>'<span><i style="background:'+colors[i]+'"></i>'+s+'</span>').join(''),group=(label,value,bar)=>'<div class="grp"><div>'+esc(label)+'</div>'+bar+'<b>'+value+'</b></div>',pages=[]
 let pos=location.hash=='#gantt'?1:0
 function page(title,body,foot){pages.push({title,body,foot})}
 function build(){
@@ -164,7 +193,7 @@ build()}
 load(null,location.pathname=="/sessions"?12:0)
 </script>
 <style>
-.layout{display:grid;grid-template-columns:212px minmax(0,1fr);max-width:1660px;margin:auto}#menu{background:white;border-right:1px solid #dde7e0;padding:12px;min-height:100vh}#menu small{display:block;margin:20px 10px 8px;color:#73897e;font-size:10px}#menu button{display:block;width:100%;border:0;text-align:left;padding:12px 10px;font-size:13px}#menu .active{background:#e2f3e8;font-weight:bold}main{min-width:0;width:95%}#stats{grid-template-columns:repeat(5,1fr);gap:12px}article{border-top:3px solid #91a59c}.s1{border-top-color:#5097cd}.s2{border-top-color:#dc775c}.s2 b{color:#bc4934}.s3{border-top-color:#a49aca}.s4{border-top-color:#339669}p{margin:15px 22px;color:#61736b;font-size:13px;line-height:1.7}.warn{background:#fff3ce;padding:12px}td,th{padding:13px 10px}td:nth-child(5){white-space:normal;max-width:230px;overflow-wrap:anywhere}td:nth-child(2){min-width:185px;overflow-wrap:anywhere}td button{padding:6px 8px;font-size:12px}td small{display:inline-block;margin-top:10px;font-size:9px}dialog{width:650px}aside{padding:25px}h1{font-size:28px}#subtitle input{padding:5px}#q{width:205px}
+.layout{display:grid;grid-template-columns:212px minmax(0,1fr);max-width:1660px;margin:auto}#menu{background:white;border-right:1px solid #dde7e0;padding:12px;min-height:100vh}#menu small{display:block;margin:20px 10px 8px;color:#73897e;font-size:10px}#menu button{display:block;width:100%;border:0;text-align:left;padding:12px 10px;font-size:13px}#menu .active{background:#e2f3e8;font-weight:bold}main{min-width:0;width:95%}#stats{grid-template-columns:repeat(6,1fr);gap:12px}article{border-top:3px solid #91a59c}.s1{border-top-color:#5097cd}.s2{border-top-color:#dc775c}.s2 b{color:#bc4934}.s3{border-top-color:#a49aca}.s4{border-top-color:#339669}p{margin:15px 22px;color:#61736b;font-size:13px;line-height:1.7}.warn{background:#fff3ce;padding:12px}td,th{padding:13px 10px}td:nth-child(5){white-space:normal;max-width:230px;overflow-wrap:anywhere}td:nth-child(2){min-width:185px;overflow-wrap:anywhere}td button{padding:6px 8px;font-size:12px}td small{display:inline-block;margin-top:10px;font-size:9px}dialog{width:650px}aside{padding:25px}h1{font-size:28px}#subtitle input{padding:5px}#q{width:205px}
 @media(max-width:1050px){.layout{display:block}#menu{display:flex;overflow:auto;min-height:auto;padding:6px}#menu small{display:none}#menu button{white-space:nowrap;width:auto}#stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}article{padding:10px}nav span:not(.avatar){display:none}nav{padding:14px}}
 </style>
 <style>.sessionLink{background:#e2f3e8;color:#127555;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold}.session{border-top:1px solid #dae5de;padding:20px;overflow-wrap:anywhere}.session .row{padding:0}.session p{margin:10px 0}.detail{display:grid;grid-template-columns:145px 1fr;padding:10px 0;border-top:1px solid #eef3ef;line-height:1.55;white-space:pre-wrap}.detail b{color:#407062}nav{height:auto;min-height:72px;padding:12px 0;gap:14px}@media(max-width:600px){.detail{display:block}}</style><style>
@@ -203,3 +232,4 @@ load(null,location.pathname=="/sessions"?12:0)
 @page{size: 16in 9in;margin:0}
 @media print{body.review{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#controls,#turn{display:none}#meeting{padding:0;max-width:none}.sheet,.sheet[hidden]{display:block!important;break-after:page;border-radius:0;font-size:19px;height:9in;min-height:0;padding:2.2em 3em 4em;overflow:visible}.sheet:last-child{break-after:auto}.duo{display:grid}.gantt{min-width:0}}
 </style>
+<style>.due{background:#fff1cb;color:#835108}.s5{border-top-color:#df9418}.clock{margin-top:7px;font-size:12px;color:#52665f}.late+.clock{color:#b13825}.due+.clock{color:#945c00}.deadlineBox{background:#f1f6f3;border-radius:10px;padding:14px;line-height:1.6;font-size:13px}.deadlineBox .clock{display:inline-block;margin-left:6px}#stats article{min-width:0}</style>
