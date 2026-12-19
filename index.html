@@ -4,7 +4,8 @@
 aside{position:relative;overflow:hidden;background:#123f36;color:white;border-radius:16px;margin:26px 0 18px;padding:33px}aside svg{position:absolute;right:0;bottom:0;height:100%;max-width:60%}aside div{z-index:1}small{font-size:11px;letter-spacing:1.6px;color:#b5dfb9;font-weight:bold}h1{font-size:32px;letter-spacing:-1px;margin:10px 0 7px}aside span{color:#daebe4;font-size:15px}
 #stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}article{padding:19px;color:#576961;cursor:pointer}article b{display:block;font-size:29px;color:#17362d;margin-top:10px}article i{float:right;border-radius:12px;padding:11px;display:flex;margin-top:7px}section{overflow:hidden;margin-bottom:40px}.row{padding:19px 22px 0}h2{font-size:20px;letter-spacing:-.5px;margin:0 auto 0 0}.green,.green:hover{background:#127555;color:white;border-color:transparent}.scroll{overflow:auto;margin-top:18px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:15px 18px;border-top:1px solid #e9eeeb;white-space:nowrap}th{background:#f8faf9;color:#64746e;font-size:12px}td:nth-child(2){white-space:normal;min-width:240px;font-weight:500;line-height:1.5}td:first-child{color:#65766f}.phase td{background:#edf4ef;color:#254d40;font-weight:bold;padding:13px 18px}.phase span{float:right;font-weight:400}em{font-style:normal;border-radius:20px;padding:6px 10px;font-size:12px;background:#eff2f5;color:#596775}.done{background:#def5e7;color:#13764b}.doing{background:#e5efff;color:#245fb2}.late{background:#ffebe7;color:#bd422a}dialog{width:560px;color:inherit;padding:24px}dialog::backdrop{background:#102d2866}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:13px;min-width:0}label>*{display:block;width:100%;margin-top:6px}.wide{grid-column:1/-1}textarea{resize:vertical}#q{width:280px;margin-right:auto}progress{accent-color:#188059;width:85px;height:9px;margin-left:10px}
 @media(max-width:760px){nav{height:auto;gap:12px;padding-top:12px}strong{width:100%}nav button{height:40px;font-size:12px}.avatar{display:none}aside{padding:24px 16px}aside svg{opacity:.3}h1{font-size:26px}#stats{grid-template-columns:1fr 1fr;gap:8px}article{padding:12px}article i{padding:6px}h2{width:100%}.row{padding:14px 12px 0;gap:6px}select{min-width:0;flex:1}#q{width:100%}}
-</style>
+.bulk{display:flex;align-items:center;gap:8px;padding:10px 4px;flex-wrap:wrap;font-size:13px;color:#186255}.bulk strong{flex:1}.bulk button,.cells button{border:1px solid #bfd4d1;background:white;color:#165d55;padding:8px 12px;border-radius:8px;cursor:pointer}#bulkSave{background:#106b59;color:white}.bulk button:disabled{opacity:.48}.cells{overflow:auto;max-height:61vh;border:1px solid #dae6e4;border-radius:10px}.cells table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}.cells th,.cells td{padding:6px;white-space:nowrap;background:white;cursor:default}.cells th{position:sticky;top:0;z-index:3;background:#174a48;color:white;padding:12px;font-size:12px}.cells tr>*:first-child{position:sticky;left:0;z-index:2;width:195px;max-width:195px;white-space:normal;font-weight:600;box-shadow:2px 0 4px #1232}.cells tr>th:first-child{z-index:4}.cells small{display:block;color:#587572;font-weight:400}.cells tr.dirty td{background:#fff6dc}.cells input,.cells select{width:155px;min-width:0;border:1px solid #d4e1df;padding:8px;border-radius:6px;background:white;color:#193a43;font:13px system-ui}.cells input:focus,.cells select:focus{outline:2px solid #168477}.cells input[type=number]{width:94px}.cells input[type=text]{width:195px}#grid:has(.cells),.table-wrap:has(.cells){overflow:visible;max-height:none} @media(max-width:600px){.cells tr>*:first-child{max-width:118px;width:118px;font-size:12px}.bulk strong{flex-basis:100%}}
+.cells .dateBox{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.cells .dateBox input[type=text]{width:120px;font-variant-numeric:tabular-nums}.cells .dateBox input[type=date]{width:34px;height:35px;min-width:0;padding:0;position:relative;color:transparent;cursor:pointer;background:#e8f3ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23145a51' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M7 2v6M17 2v6M3 10h18'/%3E%3C/svg%3E") center/18px no-repeat}.cells .dateBox input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}</style>
 <header><nav><strong><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#127555"/><path fill="#c0eb83" d="M17 28Q17 8 29 7Q30 20 19 22L19 28M16 22Q5 21 6 11Q16 11 16 22"/></svg>Kandetiya Agro</strong><span style="color:#63726c">SAP Implementation</span><a class="green sessionLink" href="/presentation">Dashboards</a><a href="/presentation#gantt" class="sessionLink">Gantt</a><a href="/sessions" class="sessionLink">Sessions</a><a href="https://github.com/Nmoni1995/KAP-SAP-Implementation" target="_blank" rel="noopener" style="color:#127555">GitHub ↗</a><a href="/updates" target="_blank" style="margin-left:auto;color:#127555">Public update form ↗</a></nav></header>
 <div class=layout><div id=menu></div><main><aside><div><small>KANDETIYA AGRO &nbsp; / &nbsp; KAP</small><h1>SAP S/4HANA Public Cloud</h1><span>Implementation project</span></div>
 <svg viewBox="0 0 660 160" preserveAspectRatio="none"><defs><linearGradient id="fade"><stop stop-color="#123f36"/><stop offset="1" stop-color="#123f36" stop-opacity="0"/></linearGradient><pattern id="lines" width="15" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 1H15" stroke="#c5df83" stroke-width="3"/></pattern><g id="p"><path d="M0 0Q4 -40 -6 -78" stroke="#123f36" stroke-width="5" fill="none"/><path fill="#123f36" d="M-6 -76Q-34 -88 -44 -57Q-25 -73 -6 -76Q-26 -60 -19 -45Q-12 -67 -6 -76Q10 -61 12 -47Q21 -68 -6 -76Q21 -86 34 -62Q31 -89 -6 -76Q15 -102 27 -94Q9 -106 -6 -76Q-14 -104 -36 -98Q-19 -93 -6 -76"/></g></defs>
@@ -25,7 +26,7 @@ const names=['Project plan','Training','Project log','Project team','Master data
 const migration='ID|Item|Environment|Module|Assignee|Status|Template sent|Due date|Received date|Amended date|Upload date|Sent for confirmation|Confirmed date|Version|File reference|Remarks'
 const work='ID|Title|Module|Assignee|Status|Progress %|Start date|Due date|Completed date|Priority|Related WBS|Requirement ID|Description|Test result|Approval date|Reference|Remarks'
 fields[0].push('Assignee','Progress %')
-fields.push(...['Member ID|Name|Email|Role|Organization',migration,migration,work+'|Transport ID|UAT date|Live date','ID|Requirement|Module|Assignee|Scope decision|Status|Raised date|Due date|Acceptance criteria|Related WBS|Reference|Remarks','ID|Requirement|Module|Assignee|Status|Raised date|Due date|Requested by|Priority|Value|Currency|Approval|Approved by|Approval date|Impact days|Completed date|Related WBS|Description|Remarks|Reference',work+'|Report type|Frequency',work+'|Document type|Output format'].map(s=>s.split('|')))
+fields.push(...['Member ID|Name|Email|Role|Organization',migration+'|Clarification session date',migration,work+'|Transport ID|UAT date|Live date','ID|Requirement|Module|Assignee|Scope decision|Status|Raised date|Due date|Acceptance criteria|Related WBS|Reference|Remarks','ID|Requirement|Module|Assignee|Status|Raised date|Due date|Requested by|Priority|Value|Currency|Approval|Approved by|Approval date|Impact days|Completed date|Related WBS|Description|Remarks|Reference',work+'|Report type|Frequency|Output / fields|Selection criteria|Design and acceptance|SAP fit',work+'|Document type|Output format'].map(s=>s.split('|')))
 fields.push([], 'ID|Session title|Start date|End date|Participants|Purpose|Session summary|Status|Facilitator|Follow-up|Submitted by|Assignee'.split('|'),'ID|Activity or WBS|Start date|End date|Submitted by|Reported status|Update summary|Status|Review notes'.split('|'))
 let today=colomboDay()
 const states=['Pending','Ongoing','Overdue','Future','Completed','Due today','Cancelled'],key=(i,k)=>fields[i].indexOf(k),get=(r,k,i=t)=>r[key(i,k)]||'',member=id=>data[3].find(r=>r[0]==id),pct=r=>done(r)?100:Number(r[12]||0)
@@ -61,19 +62,179 @@ async function load(v=null,page=0){
 try{let x=await(await fetch('/plan'+(v===null?'':'?v='+v))).json()
 data=fields.map((f,i)=>x.data[i]||[]);rev=x.rev;historyRows=x.history;view=v!==null;asof=view?new Date(historyRows.find(h=>h.rev==rev).stamp).toLocaleDateString('sv-SE',{timeZone:'Asia/Colombo'}):today;if(location.pathname=='/presentation')review();else go(page)}
 catch{alert('Could not load the plan. Reload to retry.')}}
+function parseGridDate(raw){
+ let s=raw.trim().toLowerCase().replace(/[,]/g,'').replace(/\s+/g,' ')
+ let a=s.split(/[-. /]/)
+ if(a.length!==3||a.some(v=>!v))return null
+ let [d,m,y]=a
+ if(d.length===4)[d,y]=[y,d]
+ const months='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ')
+ if(months.includes(d.slice(0,3)))[d,m]=[m,d]
+ if(months.includes(m.slice(0,3)))m=String(months.indexOf(m.slice(0,3))+1)
+ if(!/^\d{1,2}$/.test(d)||!/^\d{1,2}$/.test(m)||!/^([0-9]{2}|[0-9]{4})$/.test(y))return null
+ if(+m>12&&+d<=12)[d,m]=[m,d]
+ if(y.length===2)y='20'+y
+ let iso=y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0')
+ let dt=new Date(iso)
+ return Number.isFinite(+dt)&&dt.toISOString().slice(0,10)===iso?iso:null
+}
+function dateBox(native,grid){
+ let box=document.createElement('span'),x=document.createElement('input')
+ box.className='dateBox';x.type='text';x.placeholder='DD/MM/YYYY';x.autocomplete='off'
+ x.setAttribute('aria-label',native.getAttribute('aria-label')+' · copy or paste')
+ native.setAttribute('aria-label',native.getAttribute('aria-label')+' · calendar')
+ function show(){x.value=native.value.split('-').reverse().join('/')}
+ show();native.addEventListener('input',show)
+ x.applyDate=v=>{native.value=v;native.dispatchEvent(new Event('input',{bubbles:true}));show()}
+ x.onfocus=x.onclick=()=>x.select()
+ x.onblur=()=>{
+  if(!x.value.trim()){if(native.value)x.applyDate('');return}
+  let v=parseGridDate(x.value)
+  if(v===null){show();alert('Invalid date. The previous value was kept. Use DD/MM/YYYY.')}
+  else if(v!==native.value)x.applyDate(v)
+  else show()
+ }
+ x.onkeydown=e=>{
+  if(e.key==='Escape'){show();x.select()}
+  if(e.key==='Enter'){e.preventDefault();x.blur()}
+ }
+ x.oncopy=e=>{e.preventDefault();e.clipboardData.setData('text/plain',x.value)}
+ x.onpaste=e=>{
+  e.preventDefault()
+  let lines=e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n')
+  let targets=[x]
+  if(lines.length>1){
+   if(!grid)return alert('Paste one date for this history entry.')
+   let td=x.closest('td'),tr=td.parentElement
+   targets=Array.from(tr.parentElement.rows).slice(tr.sectionRowIndex,tr.sectionRowIndex+lines.length).map(r=>r.cells[td.cellIndex]?.querySelector('.dateBox input[type=text]'))
+   if(targets.length!==lines.length||targets.some(v=>!v))return alert('Too many dates for the visible rows. No changes made.')
+  }
+  let values=lines.map(v=>v.trim()?parseGridDate(v):'')
+  let bad=values.indexOf(null)
+  if(bad!==-1)return alert('Check row '+(bad+1)+' of the pasted column. Use DD/MM/YYYY or YYYY-MM-DD. No changes made.')
+  values.forEach((v,i)=>{if(v)targets[i].applyDate(v)})
+  x.select()
+ }
+ box.append(x,native);return box
+}
+
+const pendingRows=new Map()
+let writing=false
+const byId=id=>document.getElementById(id)
+function syncBar(msg){
+ let n=pendingRows.size
+ byId('bulkInfo').textContent=msg||(n?n+' unsaved · includes filtered rows':'Copy or paste dates · DD/MM/YYYY · Excel columns follow visible rows')
+ byId('bulkSave').disabled=byId('bulkUndo').disabled=!n||writing
+}
+function clearPending(){
+ if(writing)return false
+ if(pendingRows.size&&!confirm('Discard all unsaved master file edits?'))return false
+ pendingRows.clear();return true
+}
+window.addEventListener('beforeunload',e=>{if(pendingRows.size){e.preventDefault();e.returnValue=''}})
+function sheet(host,list,columns){
+ let wrap=document.createElement('div')
+ wrap.innerHTML='<div class="bulk"><strong role="status" id="bulkInfo"></strong><button id="bulkUndo" type="button" class="btn">Discard</button><button type="button" id="bulkSave" class="btn green">Save changes</button></div><div class="cells"><table><thead><tr></tr></thead><tbody></tbody></table></div>'
+ host.replaceChildren(...wrap.children)
+ byId('bulkUndo').onclick=()=>{if(clearPending())paintSheet()}
+ byId('bulkSave').onclick=saveSheet
+ syncBar()
+ let table=host.querySelector('table')
+ for(let label of ['Master file',...columns.map(c=>c[0])]){
+  let h=document.createElement('th');h.textContent=label;table.rows[0].append(h)
+ }
+ if(!list.length){let c=table.tBodies[0].insertRow().insertCell();c.colSpan=columns.length+1;c.textContent='No matching records'}
+ for(let [orig,name,module] of list){
+  let draft=pendingRows.get(orig)||structuredClone(orig)
+  let row=table.tBodies[0].insertRow(), title=row.insertCell()
+  title.textContent=name
+  let sub=document.createElement('small');sub.textContent=module;title.append(sub)
+  row.classList.toggle('dirty',pendingRows.has(orig))
+  function change(){
+   if(JSON.stringify(orig)===JSON.stringify(draft))pendingRows.delete(orig)
+   else pendingRows.set(orig,draft)
+   row.classList.toggle('dirty',pendingRows.has(orig));syncBar()
+  }
+  for(let [label,k,type='text'] of columns){
+   let cell=row.insertCell(), obj=typeof k==='string'&&k.startsWith('m.')?draft.milestones:draft
+   if(obj===draft.milestones)k=k.slice(2)
+   if(type==='history'){
+    let box=document.createElement('div'),add=document.createElement('button')
+    add.type='button';add.textContent='+ Add';cell.append(box,add)
+    function historyLine(entry){
+     let line=document.createElement('div');box.append(line)
+     for(let field of ['date','details']){
+      let x=document.createElement('input');x.type=field==='date'?'date':'text';x.value=entry[field];x.placeholder='Details';x.setAttribute('aria-label',name+' '+label+' '+field);x.oninput=()=>{entry[field]=x.value;change()};line.append(field==="date"?dateBox(x,false):x)
+     }
+     let del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{draft[k].splice(draft[k].indexOf(entry),1);line.remove();change()};line.append(del)
+    }
+    draft[k].forEach(historyLine);add.onclick=()=>{let v={date:'',details:''};draft[k].push(v);historyLine(v);change()};continue
+   }
+   let select=Array.isArray(type),x=document.createElement(select?'select':'input')
+   if(select){
+    for(let v of type)x.add(Array.isArray(v)?new Option(v[1],v[0]):new Option(v,v))
+    if(obj[k]&&![...x.options].some(o=>o.value===obj[k]))x.add(new Option(obj[k],obj[k]))
+   }else x.type=type
+   x.value=obj[k]??'';x.setAttribute('aria-label',name+' · '+label)
+   x.oninput=()=>{obj[k]=type==='number'?(x.value===''?null:Number(x.value)):x.value;change()}
+   cell.append(type==="date"?dateBox(x,true):x)
+  }
+ }
+}
+async function saveSheet(){
+ if(writing||!pendingRows.size)return
+ const {scrollLeft,scrollTop}=document.querySelector('.cells');writing=true;syncBar('Saving…');document.body.inert=true
+ let msg
+ try{await commitSheet();msg='Changes saved'}
+ catch(e){msg=e.message+' · '+pendingRows.size+' unsaved'}
+ finally{writing=false;document.body.inert=false;paintSheet();Object.assign(document.querySelector(".cells"),{scrollLeft,scrollTop});syncBar(msg)}
+}
+
+function paintSheet(){draw()}
+async function commitSheet(){
+ let copy=structuredClone(data),ids=[]
+ for(let [old,row] of pendingRows){
+  if(!row[1].trim())throw Error("Enter a master file name");copy[4][data[4].indexOf(old)]=row;ids.push(row[0])
+ }
+ let note='Master files · '+env+' · '+ids.join(', ')
+ let res=await fetch('/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev,data:copy,note})})
+ if(!res.ok||!res.headers.get('content-type')?.includes('json'))throw Error('Save failed. Check your connection.')
+ let x=await res.json()
+ if(!x.ok)throw Error('Workspace changed. Copy your edits before reloading.')
+ rev++;data=copy;historyRows.unshift({rev,stamp:x.stamp,note});pendingRows.clear()
+}
 function go(n,f=''){
-if(!data)return
+if(!data||!clearPending())return
 t=n;closed.clear()
-if(!view&&location.pathname!=(n==12?'/sessions':'/workspace'))history.replaceState(null,'',n==12?'/sessions':'/workspace')
+if(!view&&location.pathname!=(n==12?'/sessions':n==9?'/reports':'/workspace'))history.replaceState(null,'',n==12?'/sessions':n==9?'/reports':'/workspace')
 $('menu').innerHTML= [0,12,13,3,1,2,4,5,6,7,8,9,10,11].map(i=>({0:'<small>PROJECT</small>',4:'<small>DATA MIGRATION</small>',6:'<small>DELIVERY</small>',11:'<small>CHANGES</small>'}[i]||'')+'<button class="'+(i==n?'active':'')+'" onclick="go('+i+')">'+names[i]+(i==13?' ('+data[i].filter(x=>x[7]=='Pending review').length+')':'')+'</button>').join('')
 $('notice').innerHTML=view?'<p class=warn>Viewing revision '+rev+' · Read only &nbsp; <button onclick="load(null,t)">Return to current</button></p>':''
 $('panel').style.padding=0
 if(n==11){$('stats').innerHTML='';$('panel').innerHTML='<div class=row><h2>Revision history</h2><button onclick="load(null,11)">Refresh</button></div><p>Each save captures the full workspace. Times are in Sri Lanka time.</p><div class=scroll><table><tr><th>Revision</th><th>Change</th><th>Saved</th><th></th></tr>'+historyRows.map(h=>'<tr onclick="load('+h.rev+')"><td>R'+h.rev+'</td><td>'+esc(h.note)+'</td><td>'+stamp(h.stamp)+'</td><td><button>View snapshot</button></td></tr>').join('')+'</table></div>';return}
 let st=[...new Set(data[t].map(r=>get(r,'Status')).filter(Boolean))]
-$('panel').innerHTML='<div class=row><h2>'+names[t]+'</h2><button onclick="csv()">↓ Export CSV</button>'+(view?'':'<button class=green onclick="edit(-1)">＋ Add '+['task','session','entry','member','item','balance','task','requirement','requirement','report','format','','session','update'][t]+'</button>')+'</div><div class=row>'+(migrationTab()?['UAT','Live'].map(x=>'<button class="'+(env==x?'green':'')+'" onclick="env=this.textContent;go(t)">'+x+'</button>').join(''):'')+'<input id=q type=search placeholder="Search records…" oninput="draw()">'+(!t?'<select id=phase onchange="draw()">'+opt(['All phases',...ph.slice(1)])+'</select>':'')+(key(t,'Assignee')>=0?'<select id=person onchange="draw()">'+choices([['','All assignees'],['-','Unassigned'],...team()])+'</select>':'')+(t==3?'':'<select id=status onchange="draw()">'+opt(t?['All statuses',...st]:['All activities',...states],f)+'</select>')+'</div><div id=subtitle></div><div class=scroll id=grid></div>'
+$('panel').innerHTML='<div class=row><h2>'+names[t]+'</h2><button onclick="csv()">↓ Export CSV</button>'+(view?'':'<button class=green onclick="edit(-1)">＋ Add '+['task','session','entry','member','item','balance','task','requirement','requirement','report','format','','session','update'][t]+'</button>')+'</div><div class=row>'+(migrationTab()?['UAT','Live'].map(x=>'<button class="'+(env==x?'green':'')+'" onclick="if(clearPending()){env=this.textContent;go(t)}">'+x+'</button>').join(''):'')+'<input id=q type=search placeholder="Search records…" oninput="draw()">'+(!t?'<select id=phase onchange="draw()">'+opt(['All phases',...ph.slice(1)])+'</select>':'')+(key(t,'Assignee')>=0?'<select id=person onchange="draw()">'+choices([['','All assignees'],['-','Unassigned'],...team()])+'</select>':'')+(t==3?'':'<select id=status onchange="draw()">'+opt(t?['All statuses',...st]:['All activities',...states],f)+'</select>')+'</div><div id=subtitle></div><div class=scroll id=grid></div>'
+if(t===9){
+ $('q').placeholder='Search reports or fields'
+ $('subtitle').insertAdjacentHTML('beforebegin','<div class="row"><select aria-label="Business area" id="area" onchange="draw()">'+opt(['All business areas',...new Set(data[9].map(r=>r[2]).filter(Boolean))])+'</select><select aria-label="SAP fit" id="fit" onchange="draw()">'+opt(['All SAP fits',...new Set(data[9].map(r=>r[22]).filter(Boolean))])+'</select><a href="/annex.xlsx">Download original Excel</a></div><details id="support" style="padding:12px 20px;background:#edf6f2"><summary style="cursor:pointer;font-weight:600">CBSD annexure · Draft 0.1 · 14 supporting sheets</summary><div id="supportBody"></div></details>')
+ $('support').ontoggle=async function(){
+  if(!this.open||this.loaded)return
+  let content=this.querySelector('#supportBody')
+  content.textContent='Loading sheets…'
+  try{
+   let sheets=await (await fetch('/annex')).json()
+   content.innerHTML='<div class=row><select aria-label="Supporting sheet">'+opt(Object.keys(sheets))+'</select><input type=search placeholder="Search this sheet"></div><div class="scroll" style="max-height:46vh"></div>'
+   let sel=content.querySelector('select'),search=content.querySelector('input')
+   function show(){
+    let [header,...rows]=sheets[sel.value]
+    content.lastElementChild.innerHTML='<table><thead><tr>'+header.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.filter(r=>r.join(' ').toLowerCase().includes(search.value.toLowerCase())).map(r=>'<tr>'+r.map(v=>'<td style="white-space:pre-wrap;max-width:650px;overflow-wrap:anywhere">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+   }
+   sel.onchange=()=>{search.value='';show()};search.oninput=show;show();this.loaded=true
+  }catch{content.textContent='Unable to load. Close and reopen to retry.'}
+ }
+}
 draw()}
 function filtered(){
-return data[t].filter(r=>(!migrationTab()||r[2]==env)&&(!t?!$('phase').selectedIndex||$('phase').selectedIndex==r[0].split('.')[0]:true)&&(!$('person')?.value||$('person').value==(get(r,'Assignee')||'-'))&&(!$('status')?.selectedIndex||$('status').value==(t?get(r,'Status'):bucket(r,asof)))&&[...r,member(get(r,'Assignee'))?.[1]].join(' ').toLowerCase().includes($('q').value.toLowerCase()))}
+return data[t].filter(r=>(t!==9||((!$('area').selectedIndex||r[2]==$('area').value)&&(!$('fit').selectedIndex||r[22]==$('fit').value)))&&(!migrationTab()||r[2]==env)&&(!t?!$('phase').selectedIndex||$('phase').selectedIndex==r[0].split('.')[0]:true)&&(!$('person')?.value||$('person').value==(get(r,'Assignee')||'-'))&&(!$('status')?.selectedIndex||$('status').value==(t?get(r,'Status'):bucket(r,asof)))&&[...r,member(get(r,'Assignee'))?.[1]].join(' ').toLowerCase().includes($('q').value.toLowerCase()))}
 function draw(){
 let a=data[0],rows=filtered(),c=a.filter(done).length
 $('stats').innerHTML=t?'':states.slice(0,6).map((x,i)=>'<article class="s'+i+'" onclick="go(0,\''+x+'\')">'+x+'<b>'+a.filter(r=>bucket(r,asof)==x).length+'</b></article>').join('')
@@ -82,7 +243,12 @@ if(t==12){
 $('subtitle').innerHTML='<p>'+rows.length+' sessions · '+rows.filter(r=>r[7]=='Pending review').length+' awaiting review</p>'
 $('grid').innerHTML=rows.length?rows.slice().sort((a,b)=>b[2].localeCompare(a[2])).map(r=>'<div class="session"><div class="row"><h2>'+esc(r[1])+'</h2><em class="done">'+esc(r[7])+'</em><button onclick="edit('+data[12].indexOf(r)+')">'+(view?'View':'Edit session')+'</button></div><p>'+esc(r[0])+' · '+date(r[2])+(r[3]&&r[3]!=r[2]?' – '+date(r[3]):'')+'</p>'+[4,5,6,9].map(j=>'<div class="detail"><b>'+fields[12][j]+'</b><div>'+esc(r[j]||'—')+'</div></div>').join('')+'</div>').join(''):'<div class="session"><h2>No matching sessions</h2><p>Use Add session to record a meeting, workshop or training session.</p></div>'
 return}
-let cols=[[0,1,11,6,7,3,12],[0,1,2,3,4,5,6],[0,2,1,5],[0,1,2,3,4],[0,1,3,4,7,5],[0,1,3,4,7,5],[0,1,3,7,4,5],[0,1,2,4,5,7],[0,1,4,6,9,10,11],[0,1,3,7,4,5],[0,1,3,7,4,5],[],[0,1,2,3,4,7],[0,1,2,4,5,7]][t]
+if(t===4&&!view){
+ let statusList=['Pending','Template shared','Received','Amended','Uploaded','Awaiting confirmation','Confirmed','In Progress','Blocked']
+ let cols=[['Status',5,statusList],['Assignee',4,[['','Unassigned'],...team()]],...[7,8,9,10,11,12,6,16].map(j=>[fields[4][j],j,'date']),['Version',13],['File reference',14],['Remarks',15],['Item',1],['Module',3]]
+ sheet($('grid'),rows.map(r=>[r,r[1],r[3]+' · '+r[0]]),cols);return
+}
+let cols=[[0,1,11,6,7,3,12],[0,1,2,3,4,5,6],[0,2,1,5],[0,1,2,3,4],[0,1,3,6,16,4,7,5],[0,1,3,4,7,5],[0,1,3,7,4,5],[0,1,2,4,5,7],[0,1,4,6,9,10,11],[0,1,2,22,4,3,7],[0,1,3,7,4,5],[],[0,1,2,3,4,7],[0,1,2,4,5,7]][t]
 let s='<table><thead><tr>'+cols.map(i=>'<th>'+fields[t][i]+'</th>').join('')+'<th></th></tr></thead><tbody>'
 for(let p of t?[0]:[1,2,3,4,5,6]){
 let group=rows.filter(r=>t||r[0].split('.')[0]==p)
@@ -97,13 +263,14 @@ $('grid').innerHTML=s+'</tbody></table>'+(rows.length?'':'<p>No records in this 
 function toggle(p){closed.has(p)?closed.delete(p):closed.add(p);draw()}
 function mail(i){let r=data[t][i],m=member(get(r,'Assignee')),due=get(r,'Due date')||(t==12?r[3]:r[7]),title=r[0]+' · '+r[1]
 location.href='mailto:'+encodeURIComponent(m[2]).replace('%40','@')+'?subject='+encodeURIComponent('KAP reminder – '+title)+'&body='+encodeURIComponent('Hi '+m[1]+',\n\nPlease update the following Kandetiya Agro activity.\n'+names[t]+' '+get(r,'Environment')+'\n'+title+'\nStatus: '+(t?get(r,'Status'):bucket(r,today))+'\nDue: '+(due||'To be agreed')+'\n\nPlease confirm progress and any blockers.\nThank you.')}
-function edit(i){
+function edit(i){if(pendingRows.size)return alert("Save or discard changes first.")
 let m=$('modal'),a=data[t],r=a[i]||[],prefix=['','T','LOG-','M','MD','OB','DEV','REQ','CR','REP','FMT','','SES-','UPD-'][t],num=a.length+1
 while(a.some(x=>x[0]==prefix+num))num++
 let lists={'Status':['Pending review','Reviewed','Scheduled','Held',...statuses,'Pending','In Review','Approved','Rejected','Testing','Released','Template shared','Received','Amended','Uploaded','Awaiting confirmation','Confirmed'],'Environment':['UAT','Live'],'Priority':['Normal','High','Critical','Low'],'Scope decision':['Under review','In scope','Out of scope','Deferred'],'Approval':['Pending','Approved','Rejected','Deferred']}
+if(t===9){lists.Status.unshift('Draft');lists['SAP fit']=['Pending validation','Standard','Configuration','Extension','Gap','Out of scope']}
 if(t==0)lists.Status=['Automatic','Pending','In Progress','On Hold','Blocked','Completed','Cancelled']
 m.innerHTML='<form><h2 class=wide>'+(view?'View':i<0?'Add':'Edit')+' · '+names[t]+'</h2>'+fields[t].map((k,j)=>{
-let v=!t&&j==3&&(!r[j]||r[j]=="Not Yet Due")?"Automatic":r[j]??(j==0&&t?prefix+num:k=='Environment'?env:k=='Currency'?'LKR':k=='Status'?'Pending':k=='Progress %'?done(r)?100:0:''),long=['Session summary','Purpose','Participants','Update summary','Review notes','Description','Remarks','Outcome','Discussion','Acceptance criteria','Follow-up'].includes(k),type=k=='Email'?'email':k.endsWith(' date')&&k!='Activity date'||['Template sent','Sent for confirmation','Planned start','Planned end','Actual start','Actual end'].includes(k)?'date':['Progress %','Value','Impact days'].includes(k)?'number':'text'
+let v=!t&&j==3&&(!r[j]||r[j]=="Not Yet Due")?"Automatic":r[j]??(j==0&&t?prefix+num:k=='Environment'?env:k=='Currency'?'LKR':k=='Status'?'Pending':k=='Progress %'?done(r)?100:0:''),long=['Output / fields','Selection criteria','Design and acceptance','Session summary','Purpose','Participants','Update summary','Review notes','Description','Remarks','Outcome','Discussion','Acceptance criteria','Follow-up'].includes(k),type=k=='Email'?'email':k.endsWith(' date')&&k!='Activity date'||['Template sent','Sent for confirmation','Planned start','Planned end','Actual start','Actual end'].includes(k)?'date':['Progress %','Value','Impact days'].includes(k)?'number':'text'
 return '<label class="'+(long||j==1?'wide':'')+'">'+k+(k=='Assignee'?'<select>'+choices([['','Unassigned'],...team()],v)+'</select>':lists[k]?'<select>'+opt([...new Set(['',...lists[k],v])],v)+'</select>':long?'<textarea>'+esc(v)+'</textarea>':'<input type='+type+' '+(j==0||j==(t==2?2:1)||k=='Email'?'required ':'')+(j==0&&i>=0?'readonly ':'')+(k=='WBS'?'placeholder="e.g. 3.19" pattern="[1-6][.][0-9]+" ':k=='Progress %'?'min=0 max=100 ':type=='number'?'step=any ':'')+'value="'+esc(v)+'">')+'</label>'}).join('')+(view?'':'<label class=wide>Revision note<input placeholder="Reason for change or update"></label>')+'<div class="wide row" style="padding:0;justify-content:flex-end"><button type=button onclick="modal.close()">Close</button>'+(view?'':'<button class=green>Save changes</button>')+'</div></form>'
 let inputs=[...m.querySelectorAll('input,select,textarea')]
 if(!t){
@@ -144,7 +311,7 @@ if(!x.ok)return alert('Another update was saved. Reload before editing.')
 rev++;data=copy;historyRows.unshift({rev,stamp:x.stamp,note});m.close();if(migrationTab())env=v[2];go(t)
 }catch{alert('Unable to confirm save. Reload to verify.')}finally{b.disabled=false}
 }}
-function csv(){let a=document.createElement('a');a.download='KAP-'+names[t]+(migrationTab()?'-'+env:'')+'-R'+rev+'.csv';let col=[...fields[t],'Assigned name',...(!t?['Schedule status '+asof]:[])];a.href=URL.createObjectURL(new Blob(['\ufeff'+[col,...filtered().map(r=>[...fields[t].map((k,i)=>k=='Progress %'&&!t?pct(r):!t&&i==3&&r[i]=='Not Yet Due'?'Automatic':r[i]||''),member(get(r,'Assignee'))?.[1]||'',...(!t?[bucket(r,asof)]:[])])].map(r=>r.map(x=>'"'+(/^[=+@-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click()}
+function csv(){if(pendingRows.size)return alert("Save or discard changes before exporting.");let a=document.createElement('a');a.download='KAP-'+names[t]+(migrationTab()?'-'+env:'')+'-R'+rev+'.csv';let col=[...fields[t],'Assigned name',...(!t?['Schedule status '+asof]:[])];a.href=URL.createObjectURL(new Blob(['\ufeff'+[col,...filtered().map(r=>[...fields[t].map((k,i)=>k=='Progress %'&&!t?pct(r):!t&&i==3&&r[i]=='Not Yet Due'?'Automatic':r[i]||''),member(get(r,'Assignee'))?.[1]||'',...(!t?[bucket(r,asof)]:[])])].map(r=>r.map(x=>'"'+(/^[=+@-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click()}
 function review(){
 document.body.classList.add('review')
 document.body.insertAdjacentHTML('beforeend',`<div id="meeting"><div id="controls"><a href="/workspace">← Workspace</a><select id="topic"></select><select id="scope">${opt(['All phases',...ph.slice(1)])}</select><button onclick="location.reload()">Refresh</button><button onclick="print()">Print / PDF</button><button class="green" id="present">Present</button></div><div id="slides"></div><div id="turn"><button id="back">← Previous</button><span id="counter"></span><button id="next">Next →</button></div></div>`)
@@ -190,7 +357,7 @@ document.onfullscreenchange=()=>{if(!document.fullscreenElement)document.body.cl
 document.onkeydown=e=>{if(e.target.tagName=='SELECT')return;if(e.key=='Escape')document.body.classList.remove('presenting');if(e.key=='ArrowRight')show(pos+1);if(e.key=='ArrowLeft')show(pos-1)}
 build()}
 
-load(null,location.pathname=="/sessions"?12:0)
+load(null,location.pathname=="/sessions"?12:location.pathname=="/reports"?9:0)
 </script>
 <style>
 .layout{display:grid;grid-template-columns:212px minmax(0,1fr);max-width:1660px;margin:auto}#menu{background:white;border-right:1px solid #dde7e0;padding:12px;min-height:100vh}#menu small{display:block;margin:20px 10px 8px;color:#73897e;font-size:10px}#menu button{display:block;width:100%;border:0;text-align:left;padding:12px 10px;font-size:13px}#menu .active{background:#e2f3e8;font-weight:bold}main{min-width:0;width:95%}#stats{grid-template-columns:repeat(6,1fr);gap:12px}article{border-top:3px solid #91a59c}.s1{border-top-color:#5097cd}.s2{border-top-color:#dc775c}.s2 b{color:#bc4934}.s3{border-top-color:#a49aca}.s4{border-top-color:#339669}p{margin:15px 22px;color:#61736b;font-size:13px;line-height:1.7}.warn{background:#fff3ce;padding:12px}td,th{padding:13px 10px}td:nth-child(5){white-space:normal;max-width:230px;overflow-wrap:anywhere}td:nth-child(2){min-width:185px;overflow-wrap:anywhere}td button{padding:6px 8px;font-size:12px}td small{display:inline-block;margin-top:10px;font-size:9px}dialog{width:650px}aside{padding:25px}h1{font-size:28px}#subtitle input{padding:5px}#q{width:205px}

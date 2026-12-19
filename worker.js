@@ -4,9 +4,14 @@ let page=body=>new Response(body,{headers:{'Content-Type':'text/html;charset=utf
 if(u.pathname=='/updates')return page(publicForm)
 let hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x))),n=>n.toString(16).padStart(2,'0')).join('')
 let email=req.headers.get('oai-authenticated-user-email')?.toLowerCase().trim(),owner=email&&await hash(email)===ownerHash
-if(['/workspace','/sessions','/presentation','/'].includes(u.pathname)&&!owner){
+if(['/reports','/workspace','/sessions','/presentation','/'].includes(u.pathname)&&!owner){
 if(email)return page('<p>Owner access required. <a href="/updates">Submit an update</a></p>')
 return Response.redirect(u.origin+'/signin-with-chatgpt?return_to='+encodeURIComponent(u.pathname=='/'?'/workspace':u.pathname),302)}
+if(u.pathname==='/annex'||u.pathname==='/annex.xlsx'){
+ if(!owner)return new Response(null,{status:403})
+ if(u.pathname==='/annex')return Response.json(annex.sheets,{headers:{'Cache-Control':'private,no-store'}})
+ return new Response(Uint8Array.from(atob(annex.file),c=>c.charCodeAt(0)),{headers:{'Content-Type':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Content-Disposition':'attachment; filename="KAP_Report_Annexure.xlsx"','Cache-Control':'private,no-store'}})
+}
 if(u.pathname!='/plan'&&u.pathname!='/submit')return page(owner?html:publicForm)
 let submit=u.pathname=='/submit'
 if(!submit&&!owner)return new Response(null,{status:403})
@@ -53,6 +58,44 @@ return reply({ok:r.meta.changes===1,stamp})
 await sql('CREATE TABLE IF NOT EXISTS plan(id INTEGER PRIMARY KEY, rev INTEGER, body TEXT)').run()
 await sql('INSERT OR IGNORE INTO plan VALUES(1,0,?)').bind(JSON.stringify(seed)).run()
 await sql('INSERT OR IGNORE INTO snapshots SELECT rev,?,?,body FROM plan').bind(new Date().toISOString(),'Baseline at first access to revision history').run()
+if(!u.searchParams.has('v')){
+ const note='KAP master list · 26 Oct templates and 16 Dec clarification · 2026'
+ if(!await sql('SELECT rev FROM snapshots WHERE note=? LIMIT 1').bind(note).first()){
+  const current=await sql('SELECT rev,body FROM plan WHERE id=1').first()
+  const d=JSON.parse(current.body)
+  applyMasters(d)
+  await DB.batch([sql('INSERT OR IGNORE INTO snapshots SELECT rev+1,?,?,? FROM plan WHERE id=1 AND rev=?').bind(new Date().toISOString(),note,JSON.stringify(d),current.rev),sql('UPDATE plan SET body=?,rev=rev+1 WHERE id=1 AND rev=?').bind(JSON.stringify(d),current.rev)])
+ }
+}
+if(!u.searchParams.has('v')){
+ const note='CBSD report annexure v0.1 · 139 report IDs'
+ if(!await sql('SELECT rev FROM snapshots WHERE note=? LIMIT 1').bind(note).first()){
+  const current=await sql('SELECT rev,body FROM plan WHERE id=1').first()
+  const d=JSON.parse(current.body)
+  applyReports(d)
+  await DB.batch([sql('INSERT OR IGNORE INTO snapshots SELECT rev+1,?,?,? FROM plan WHERE id=1 AND rev=?').bind(new Date().toISOString(),note,JSON.stringify(d),current.rev),sql('UPDATE plan SET body=?,rev=rev+1 WHERE id=1 AND rev=?').bind(JSON.stringify(d),current.rev)])
+ }
+}
 let {rev,body}=u.searchParams.has('v')?await sql('SELECT rev,body FROM snapshots WHERE rev=?').bind(Number(u.searchParams.get('v'))).first():await sql('SELECT rev,body FROM plan WHERE id=1').first()
 return reply({rev,data:JSON.parse(body),history:(await sql('SELECT rev,stamp,note FROM snapshots ORDER BY rev DESC').all()).results})
 }}
+const masters=[["Finance", "Bank Master"], ["Finance", "Currency Master"], ["Finance", "Cost Centers"], ["Finance", "Profit Centers"], ["Finance", "Fixed Assets"], ["Finance", "Chart of Accounts"], ["Finance", "Project List"], ["Finance", "Tax Master"], ["Maintenance", "Equipment Master"], ["Maintenance", "Functional Locations"], ["Maintenance", "Equipment BOM"], ["Maintenance", "Maintenance Task Lists"], ["Maintenance", "Maintenance Schedules"], ["Maintenance", "Maintenance Items"], ["Production", "Work Centers"], ["Production", "Routings"], ["Production", "Bill of Materials (BOM)"], ["QA", "Catalog Codes"], ["QA", "Master Inspection Characteristics"], ["QA", "Inspection Plans"], ["Sales", "Customer Master"], ["Sales", "Price List"], ["Sales", "Free Goods Conditions"], ["Sales", "Discount Structure"], ["Sales", "Distribution Channels"], ["Inventory", "Storage Locations"], ["Inventory", "Bin Locations"], ["Inventory", "Material Master"], ["Inventory", "Material Types"], ["Inventory", "Material Groups"], ["Inventory", "MRP Controllers"], ["Inventory", "MRP Types"], ["Inventory", "Service Products"], ["Procurement", "Supplier Master"], ["Procurement", "Supplier Groups"], ["Procurement", "Purchasing Info Records"], ["Procurement", "Purchasing Groups"], ["General", "Incoterms"], ["General", "Payment Terms"], ["General", "Payment Methods"]]
+function applyMasters(d){
+ while(d.length<14)d.push([])
+ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/s$/,'')
+ for(const env of ['UAT','Live'])masters.forEach(([module,name],i)=>{
+  const id='KAP-'+env+'-'+String(i+1).padStart(2,'0')
+  let r=d[4].find(x=>x[0]===id||x[2]===env&&norm(x[1])===norm(name))
+  if(!r){r=[id,name,env,module,'','Template shared',...Array(11).fill('')];d[4].push(r)}
+  r[6]='2026-10-26';r[16]='2026-12-16'
+ })
+}
+
+function applyReports(d){
+ while(d.length<14)d.push([])
+ for(const [id,area,name,source,output,selection,design,fit,status] of annex.rows){
+  let r=d[9].find(v=>v[0]===id)
+  if(!r){r=Array(23).fill('');d[9].push(r)}
+  for(const [i,value] of Object.entries({0:id,1:name,2:area,4:status,15:source,19:output,20:selection,21:design,22:fit}))if(!r[i])r[i]=value||''
+ }
+}
